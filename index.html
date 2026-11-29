@@ -90,6 +90,9 @@
           <button onclick="switchMode('quiz')" id="btn-mode-quiz" class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
             <i class="fa-solid fa-bolt mr-1.5"></i>Kuiz Kilat
           </button>
+          <button onclick="switchMode('kertas2')" id="btn-mode-kertas2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
+            <i class="fa-solid fa-pen-to-square mr-1.5"></i>Kertas 2
+          </button>
         </div>
 
         <!-- Bookmark Filter -->
@@ -128,6 +131,9 @@
           <i class="fa-solid fa-bolt mr-1"></i>Kuiz K1
         </button>
       </div>
+      <button onclick="switchMode('kertas2')" id="m-btn-mode-kertas2" class="w-full py-1.5 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-xs font-bold text-stone-700 dark:text-stone-200">
+        <i class="fa-solid fa-pen-to-square mr-1.5 text-crimson dark:text-amber-400"></i>Bengkel Nota &amp; Latihan Kertas 2 (Struktur &amp; KBAT)
+      </button>
     </div>
   </header>
 
@@ -330,6 +336,48 @@
           </div>
 
           <div id="quiz-container" class="mt-6 space-y-6">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: KERTAS 2 WORKSHOP (STRUKTUR & ESEI KBAT) -->
+      <section id="view-kertas2" class="hidden space-y-6">
+        <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-paper-border dark:border-paper-darkBorder">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-crimson dark:text-amber-400">Bengkel Penulisan Kertas 2 (Fakta + Huraian + Contoh)</span>
+              <h2 class="font-serif text-2xl font-bold">Nota &amp; Latihan Kertas 2 Sejarah SPM 2026</h2>
+              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-1">
+                Latih penulisan isi tersusun menggunakan kerangka <strong>Fakta (F)</strong>, <strong>Huraian (H)</strong>, dan <strong>Contoh (C)</strong>, kemudian semak skema rujukan &amp; kata kunci wajib.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <select id="k2-form-filter" onchange="renderKertas2()" class="px-3 py-2 rounded-xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder text-xs font-bold">
+                <option value="ALL">Semua Bab (T4 &amp; T5)</option>
+                <option value="T4">Tingkatan 4 Sahaja</option>
+                <option value="T5">Tingkatan 5 Sahaja</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Formula Bar for Paper 2 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
+            <div class="p-4 rounded-2xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder">
+              <span class="text-xs font-extrabold text-crimson dark:text-amber-400 block mb-1">1. FAKTA (F)</span>
+              <p class="text-xs text-stone-600 dark:text-stone-300">Nyatakan kata kunci atau isi utama yang tepat mengikut kehendak tugasan soalan.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder">
+              <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 block mb-1">2. HURAIAN (H)</span>
+              <p class="text-xs text-stone-600 dark:text-stone-300">Jelaskan bagaimana, mengapa, atau kesan isi tersebut dengan ayat lengkap dan jelas.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder">
+              <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-400 block mb-1">3. CONTOH (C) &amp; KBAT</span>
+              <p class="text-xs text-stone-600 dark:text-stone-300">Sertakan tokoh, peristiwa, akta, atau aplikasi semasa yang relevan untuk markah penuh.</p>
+            </div>
+          </div>
+
+          <div id="k2-container" class="space-y-6">
             <!-- Rendered dynamically via JS -->
           </div>
         </div>
@@ -1176,21 +1224,33 @@
 
     function switchMode(mode) {
       state.currentMode = mode;
-      ['notes', 'flashcards', 'quiz'].forEach(m => {
+      ['notes', 'flashcards', 'quiz', 'kertas2'].forEach(m => {
         document.getElementById(`view-${m}`).classList.toggle('hidden', m !== mode);
         const dBtn = document.getElementById(`btn-mode-${m}`);
         const mBtn = document.getElementById(`m-btn-mode-${m}`);
-        if (m === mode) {
-          dBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950 transition";
-          mBtn.className = "py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950";
-        } else {
-          dBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition";
-          mBtn.className = "py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300";
+        if (dBtn) {
+          if (m === mode) {
+            dBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950 transition";
+          } else {
+            dBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition";
+          }
+        }
+        if (mBtn) {
+          if (m === mode) {
+            mBtn.className = m === 'kertas2'
+              ? "w-full py-1.5 rounded-xl bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950 text-xs font-bold transition"
+              : "py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950";
+          } else {
+            mBtn.className = m === 'kertas2'
+              ? "w-full py-1.5 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-xs font-bold text-stone-700 dark:text-stone-200 transition"
+              : "py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300";
+          }
         }
       });
 
       if (mode === 'flashcards' && state.fcList.length === 0) resetFlashcards();
       if (mode === 'quiz' && state.quizQuestions.length === 0) startNewQuiz();
+      if (mode === 'kertas2') renderKertas2();
     }
 
     // =========================================================================
@@ -1319,6 +1379,78 @@
     }
 
     // =========================================================================
+    // KERTAS 2 WORKSHOP ENGINE (STRUKTUR & ESEI KBAT DARI DATA BAB)
+    // =========================================================================
+    function toggleK2Model(id) {
+      const el = document.getElementById(`k2-model-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function renderKertas2() {
+      const container = document.getElementById('k2-container');
+      const formFilter = document.getElementById('k2-form-filter') ? document.getElementById('k2-form-filter').value : 'ALL';
+      const filtered = sejarahData.filter(chap => formFilter === 'ALL' || chap.form === formFilter);
+
+      container.innerHTML = filtered.map((chap, idx) => {
+        const primarySub = chap.subtopics[0];
+        const secondarySub = chap.subtopics[1] || chap.subtopics[0];
+        const draftKey = `sj26_k2_draft_${chap.id}`;
+        const savedDraft = localStorage.getItem(draftKey) || '';
+
+        return `
+          <div class="p-5 sm:p-6 rounded-2xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider ${chap.form === 'T4' ? 'bg-crimson text-white' : 'bg-amber-500 text-stone-950'}">
+                ${chap.form === 'T4' ? 'Tingkatan 4' : 'Tingkatan 5'} • ${chap.bab}
+              </span>
+              <span class="text-xs font-bold text-stone-500 dark:text-stone-400">Set Latihan K2 #${idx + 1} (6–8 Markah)</span>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-100">
+                ${chap.title}: Jelaskan fokus utama berkaitan <em>${primarySub.heading.replace(/^\d+\.\d+\s*/, '')}</em> serta implikasinya terhadap kestabilan negara.
+              </h3>
+              <p class="text-xs text-stone-600 dark:text-stone-400">
+                <strong>Panduan Isi Rujukan:</strong> Kaitkan kata kunci <strong>${primarySub.keyword}</strong> dan <strong>${secondarySub.keyword}</strong> dengan huraian serta contoh yang tepat.
+              </p>
+            </div>
+
+            <textarea
+              id="k2-textarea-${chap.id}"
+              rows="4"
+              oninput="localStorage.setItem('${draftKey}', this.value)"
+              placeholder="Tulis draf jawapan anda di sini (Fakta + Huraian + Contoh)..."
+              class="w-full p-3.5 rounded-xl bg-paper-card/70 dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-crimson/40 dark:focus:ring-amber-500/40"
+            >${savedDraft}</textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="copyText('${primarySub.keyword.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-xs font-bold hover:border-amber-500 transition">
+                <i class="fa-regular fa-copy mr-1"></i>Salin Kata Kunci Utama
+              </button>
+              <button onclick="toggleK2Model('${chap.id}')" class="px-4 py-2 rounded-xl bg-stone-900 dark:bg-amber-500 text-white dark:text-stone-950 text-xs font-bold hover:opacity-90 transition">
+                <i class="fa-solid fa-eye mr-1.5"></i>Lihat Nota Jawapan Lengkap &amp; Tip KBAT
+              </button>
+            </div>
+
+            <div id="k2-model-${chap.id}" class="hidden p-4 sm:p-5 rounded-2xl bg-paper-card dark:bg-paper-darkCard border border-amber-500/30 space-y-3">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-crimson dark:text-amber-400">
+                Skema &amp; Nota Jawapan Rujukan (Fakta + Huraian + Contoh)
+              </div>
+              <p class="text-sm leading-relaxed text-stone-800 dark:text-stone-200">${primarySub.fhc}</p>
+              <p class="text-sm leading-relaxed text-stone-800 dark:text-stone-200">${secondarySub.fhc}</p>
+              <div class="p-3 rounded-xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                Aliran: ${primarySub.chain}
+              </div>
+              <p class="text-xs sm:text-sm text-indigo-950 dark:text-indigo-200 leading-relaxed">
+                <strong>Tip Pemeriksa / KBAT:</strong> ${primarySub.tip}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
     // EVENT LISTENERS & INITIALIZATION
     // =========================================================================
     function handleSearch(e) {
@@ -1366,6 +1498,7 @@
       renderNotes();
       resetFlashcards();
       startNewQuiz();
+      renderKertas2();
     });
   </script>
 </body>
