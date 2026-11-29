@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jurnal Nota Estetik: Sejarah SPM 2026 (Edisi A+)</title>
+  <title>Buku Teks Interaktif Sejarah SPM 2026 (Format KSSM)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Playfair Display / Libre Baskerville (Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+  <!-- Google Fonts: Libre Baskerville (Teks Buku Teks) & Plus Jakarta Sans (Antara Muka) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -23,363 +23,229 @@
             serif: ['"Libre Baskerville"', 'serif'],
           },
           colors: {
-            paper: {
-              light: '#FAF7F2',
-              card: '#F3EDE2',
-              border: '#E5DCCB',
-              dark: '#181615',
-              darkCard: '#24211E',
-              darkBorder: '#36312C'
+            teks: {
+              bg: '#F4F1EA',
+              page: '#FFFDF9',
+              border: '#DDD5C7',
+              ink: '#1C1917',
+              muted: '#57534E',
+              darkBg: '#141210',
+              darkPage: '#1E1B18',
+              darkBorder: '#332E29'
             },
-            crimson: '#B42318',
-            amberGold: '#D97706',
+            kssm: {
+              maroon: '#8B1E24',
+              navy: '#1E3A5F',
+              gold: '#B45309',
+              sage: '#2F5D50'
+            }
           }
         }
       }
     };
   </script>
 </head>
-<body class="bg-paper-light text-stone-900 dark:bg-paper-dark dark:text-stone-100 font-sans antialiased selection:bg-amber-200 selection:text-stone-900 transition-colors duration-300">
+<body class="bg-teks-bg text-teks-ink dark:bg-teks-darkBg dark:text-stone-100 font-sans antialiased transition-colors duration-300">
 
-  <!-- Toast Notification (Pengganti alert()) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-    <div class="bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium border border-stone-700 dark:border-stone-300">
-      <i id="toast-icon" class="fa-solid fa-circle-check text-amber-500"></i>
-      <span id="toast-msg">Notifikasi</span>
+  <!-- Kotak Notifikasi (Tanpa alert()) -->
+  <div id="notifikasi" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-teks-ink dark:bg-stone-100 text-white dark:text-stone-900 px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+      <i id="notifikasi-ikon" class="fa-solid fa-circle-check text-amber-400"></i>
+      <span id="notifikasi-teks">Mesej</span>
     </div>
   </div>
 
-  <!-- Top Navigation Bar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-light/90 dark:bg-paper-dark/90 border-b border-paper-border dark:border-paper-darkBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Brand / Logo -->
+  <!-- Bar Navigasi Atas Format Buku Teks -->
+  <header class="sticky top-0 z-40 bg-teks-page/95 dark:bg-teks-darkPage/95 backdrop-blur border-b border-teks-border dark:border-teks-darkBorder shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <button id="mobile-menu-btn" aria-label="Buka Menu Bab" class="lg:hidden p-2.5 rounded-xl bg-paper-card dark:bg-paper-darkCard text-stone-700 dark:text-stone-200 hover:bg-amber-100 dark:hover:bg-stone-800 transition">
-          <i class="fa-solid fa-bars text-lg"></i>
+        <button id="btn-menu-buka" aria-label="Buka Senarai Bab" class="lg:hidden p-2.5 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder text-teks-ink dark:text-stone-100">
+          <i class="fa-solid fa-bars"></i>
         </button>
-        <div class="w-10 h-10 rounded-xl bg-crimson text-white flex items-center justify-center shadow-sm">
-          <i class="fa-solid fa-feather-pointed text-lg"></i>
+        <div class="w-10 h-10 rounded-xl bg-kssm-maroon text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm">
+          S
         </div>
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-crimson dark:text-amber-500 block leading-none">Edisi Pelajar A+</span>
-          <h1 class="font-serif font-bold text-base sm:text-lg tracking-tight leading-tight">Jurnal Sejarah SPM 2026</h1>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-kssm-maroon dark:text-amber-400 block leading-none">Format Buku Teks KSSM • SPM 2026</span>
+          <h1 class="font-serif font-bold text-sm sm:text-lg tracking-tight leading-tight">Nota Ramalan Sejarah SPM</h1>
         </div>
       </div>
 
-      <!-- Search Bar (Desktop & Tablet) -->
-      <div class="hidden md:flex flex-1 max-w-md relative">
-        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
-        <input
-          type="text"
-          id="search-input"
-          placeholder="Cari topik, tokoh, atau kata kunci (cth: Malayan Union, riba)..."
-          class="w-full pl-10 pr-4 py-2 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-sm focus:outline-none focus:ring-2 focus:ring-crimson/40 dark:focus:ring-amber-500/40 transition"
-        />
-      </div>
-
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- View Switcher Tabs -->
-        <div class="hidden sm:flex bg-paper-card dark:bg-paper-darkCard p-1 rounded-xl border border-paper-border dark:border-paper-darkBorder">
-          <button onclick="switchMode('notes')" id="btn-mode-notes" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950 transition">
-            <i class="fa-solid fa-book-open mr-1.5"></i>Nota
-          </button>
-          <button onclick="switchMode('flashcards')" id="btn-mode-flashcards" class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
-            <i class="fa-solid fa-layer-group mr-1.5"></i>Kad Imbas
-          </button>
-          <button onclick="switchMode('quiz')" id="btn-mode-quiz" class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
-            <i class="fa-solid fa-bolt mr-1.5"></i>Kuiz Kilat
-          </button>
-          <button onclick="switchMode('kertas2')" id="btn-mode-kertas2" class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
-            <i class="fa-solid fa-pen-to-square mr-1.5"></i>Kertas 2
-          </button>
-        </div>
-
-        <!-- Bookmark Filter -->
-        <button id="bookmark-filter-btn" onclick="toggleBookmarkFilter()" title="Tapis Bab Ditanda" class="p-2.5 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-stone-700 dark:text-stone-200 hover:border-amber-500 transition relative">
-          <i class="fa-regular fa-bookmark" id="bookmark-filter-icon"></i>
-          <span id="bookmark-count" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-crimson text-white text-[10px] font-bold flex items-center justify-center">0</span>
-        </button>
-
-        <!-- Theme Toggle -->
-        <button id="theme-toggle" title="Tukar Tema Paparan" class="p-2.5 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-stone-700 dark:text-stone-200 hover:border-amber-500 transition">
-          <i class="fa-solid fa-moon dark:hidden"></i>
-          <i class="fa-solid fa-sun hidden dark:inline text-amber-400"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Search & Mode Switcher -->
-    <div class="md:hidden px-4 pb-3 flex flex-col gap-2 border-t border-paper-border/60 dark:border-paper-darkBorder/60 pt-2">
-      <div class="relative">
+      <!-- Carian Pantas -->
+      <div class="hidden md:flex flex-1 max-w-sm relative">
         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
         <input
           type="text"
-          id="mobile-search-input"
-          placeholder="Cari topik atau kata kunci..."
-          class="w-full pl-9 pr-4 py-2 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-xs focus:outline-none"
+          id="carian-utama"
+          placeholder="Cari bab, istilah, fakta, atau kata kunci..."
+          class="w-full pl-9 pr-4 py-2 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-kssm-maroon/30"
         />
       </div>
-      <div class="grid grid-cols-3 gap-1.5 bg-paper-card dark:bg-paper-darkCard p-1 rounded-xl border border-paper-border dark:border-paper-darkBorder">
-        <button onclick="switchMode('notes')" id="m-btn-mode-notes" class="py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950">
-          <i class="fa-solid fa-book-open mr-1"></i>Nota
+
+      <!-- Tab Mod & Tema -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex bg-teks-bg dark:bg-teks-darkBg p-1 rounded-xl border border-teks-border dark:border-teks-darkBorder">
+          <button onclick="tukarTab('bukuteks')" id="tab-bukuteks" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-kssm-maroon text-white transition">
+            <i class="fa-solid fa-book mr-1"></i>Buku Teks
+          </button>
+          <button onclick="tukarTab('glosari')" id="tab-glosari" class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
+            <i class="fa-solid fa-spell-check mr-1"></i>Glosari &amp; Istilah
+          </button>
+          <button onclick="tukarTab('latihan')" id="tab-latihan" class="px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">
+            <i class="fa-solid fa-file-pen mr-1"></i>Latihan K1 &amp; K2
+          </button>
+        </div>
+
+        <button onclick="togolPenanda()" id="btn-tapis-penanda" title="Bab Ditanda" class="p-2.5 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder relative">
+          <i id="ikon-tapis-penanda" class="fa-regular fa-bookmark text-sm"></i>
+          <span id="bilangan-penanda" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-kssm-maroon text-white text-[10px] font-bold flex items-center justify-center">0</span>
         </button>
-        <button onclick="switchMode('flashcards')" id="m-btn-mode-flashcards" class="py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300">
-          <i class="fa-solid fa-layer-group mr-1"></i>Kad Imbas
-        </button>
-        <button onclick="switchMode('quiz')" id="m-btn-mode-quiz" class="py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300">
-          <i class="fa-solid fa-bolt mr-1"></i>Kuiz K1
+
+        <button id="btn-tema" title="Tukar Mod Siang/Malam" class="p-2.5 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder">
+          <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+          <i class="fa-solid fa-sun hidden dark:inline text-amber-400 text-sm"></i>
         </button>
       </div>
-      <button onclick="switchMode('kertas2')" id="m-btn-mode-kertas2" class="w-full py-1.5 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-xs font-bold text-stone-700 dark:text-stone-200">
-        <i class="fa-solid fa-pen-to-square mr-1.5 text-crimson dark:text-amber-400"></i>Bengkel Nota &amp; Latihan Kertas 2 (Struktur &amp; KBAT)
-      </button>
+    </div>
+
+    <!-- Carian & Tab Mudah Alih -->
+    <div class="md:hidden px-4 pb-3 pt-1 border-t border-teks-border/60 dark:border-teks-darkBorder/60 space-y-2">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+        <input
+          type="text"
+          id="carian-mudah-alih"
+          placeholder="Cari bab atau kata kunci..."
+          class="w-full pl-8 pr-3 py-2 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder text-xs focus:outline-none"
+        />
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 bg-teks-bg dark:bg-teks-darkBg p-1 rounded-xl border border-teks-border dark:border-teks-darkBorder">
+        <button onclick="tukarTab('bukuteks')" id="m-tab-bukuteks" class="py-1.5 rounded-lg text-xs font-bold bg-kssm-maroon text-white">Buku Teks</button>
+        <button onclick="tukarTab('glosari')" id="m-tab-glosari" class="py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300">Glosari</button>
+        <button onclick="tukarTab('latihan')" id="m-tab-latihan" class="py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300">Latihan</button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Workspace Layout -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-8">
+  <!-- Susun Atur Utama -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col lg:flex-row gap-7">
 
-    <!-- Sidebar Navigation (Chapter Index) -->
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-72 bg-paper-light dark:bg-paper-dark border-r border-paper-border dark:border-paper-darkBorder p-5 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:shrink-0 lg:border-r-0 lg:p-0 transition-transform duration-300 overflow-y-auto">
-      <div class="flex items-center justify-between lg:hidden mb-4 pb-3 border-b border-paper-border dark:border-paper-darkBorder">
-        <span class="font-serif font-bold text-base">Indeks Bab (20 Bab)</span>
-        <button id="close-sidebar-btn" class="p-2 rounded-lg bg-paper-card dark:bg-paper-darkCard">
+    <!-- Panel Samping Indeks Bab -->
+    <aside id="panel-bab" class="fixed inset-y-0 left-0 z-50 w-72 bg-teks-page dark:bg-teks-darkPage border-r border-teks-border dark:border-teks-darkBorder p-5 transform -translate-x-full lg:translate-x-0 lg:static lg:w-72 lg:shrink-0 lg:rounded-2xl lg:border lg:h-fit lg:sticky lg:top-24 transition-transform duration-300 overflow-y-auto">
+      <div class="flex items-center justify-between lg:hidden mb-4 pb-3 border-b border-teks-border dark:border-teks-darkBorder">
+        <span class="font-serif font-bold text-sm">Kandungan Buku Teks</span>
+        <button id="btn-menu-tutup" class="p-2 rounded-lg bg-teks-bg dark:bg-teks-darkBg">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <!-- Progress Card -->
-      <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder rounded-2xl p-4 mb-5 shadow-sm">
-        <div class="flex items-center justify-between text-xs font-bold mb-2">
-          <span class="text-stone-600 dark:text-stone-400">KEMAJUAN ULANG KAJI</span>
-          <span id="progress-text" class="text-crimson dark:text-amber-400">0 / 20 Bab</span>
+      <!-- Status Bacaan -->
+      <div class="p-3.5 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder mb-4">
+        <div class="flex justify-between items-center text-xs font-bold mb-1.5">
+          <span class="text-stone-500 dark:text-stone-400 uppercase tracking-wider text-[10px]">Bab Selesai Dibaca</span>
+          <span id="teks-kemajuan" class="text-kssm-maroon dark:text-amber-400">0 / 20</span>
         </div>
-        <div class="w-full h-2.5 bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
-          <div id="progress-bar" class="h-full bg-gradient-to-r from-crimson to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        <div class="w-full h-2 bg-stone-200 dark:bg-stone-800 rounded-full overflow-hidden">
+          <div id="bar-kemajuan" class="h-full bg-kssm-maroon dark:bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
-        <p class="text-[11px] text-stone-500 dark:text-stone-400 mt-2">Tandakan kotak "Selesai Ulang Kaji" pada setiap bab untuk pantau persediaan anda.</p>
       </div>
 
-      <!-- Form Filter Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 bg-paper-card dark:bg-paper-darkCard p-1 rounded-xl border border-paper-border dark:border-paper-darkBorder mb-4">
-        <button onclick="filterForm('ALL')" id="tab-form-ALL" class="py-1.5 rounded-lg text-xs font-bold bg-crimson text-white transition">Semua</button>
-        <button onclick="filterForm('T4')" id="tab-form-T4" class="py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">Ting. 4</button>
-        <button onclick="filterForm('T5')" id="tab-form-T5" class="py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition">Ting. 5</button>
+      <!-- Penapis Tingkatan -->
+      <div class="grid grid-cols-3 gap-1 bg-teks-bg dark:bg-teks-darkBg p-1 rounded-xl border border-teks-border dark:border-teks-darkBorder mb-3">
+        <button onclick="tapisTingkatan('SEMUA')" id="btn-ting-SEMUA" class="py-1.5 rounded-lg text-xs font-bold bg-kssm-navy text-white">Semua</button>
+        <button onclick="tapisTingkatan('T4')" id="btn-ting-T4" class="py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300">Ting. 4</button>
+        <button onclick="tapisTingkatan('T5')" id="btn-ting-T5" class="py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300">Ting. 5</button>
       </div>
 
-      <!-- Chapter Links List -->
-      <nav id="chapter-nav" class="space-y-1.5 max-h-[calc(100vh-310px)] overflow-y-auto pr-1">
-        <!-- Populated dynamically via JS -->
-      </nav>
+      <!-- Senarai Bab -->
+      <nav id="senarai-bab" class="space-y-1 max-h-[62vh] overflow-y-auto pr-1"></nav>
     </aside>
 
-    <!-- Backdrop for Mobile Sidebar -->
-    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+    <!-- Latar Gelap Menu Mudah Alih -->
+    <div id="latar-menu" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
 
-    <!-- Main Content Area -->
+    <!-- Ruang Kandungan Utama -->
     <main class="flex-1 min-w-0">
 
-      <!-- VIEW 1: JOURNAL NOTES VIEW -->
-      <section id="view-notes" class="space-y-8">
-        <!-- Hero Aesthetic Banner -->
-        <div class="relative overflow-hidden rounded-3xl bg-stone-900 text-stone-100 p-6 sm:p-10 shadow-lg border border-stone-800">
-          <div class="relative z-10 max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/30 text-amber-300 text-xs font-bold tracking-wide mb-4">
-              <i class="fa-solid fa-sparkles"></i> SISTEM CORNELL & VISUAL MAPPING
-            </div>
-            <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-tight mb-3">
-              Buku Nota Ramalan Sejarah SPM 2026
+      <!-- HALAMAN 1: BUKU TEKS KSSM -->
+      <section id="halaman-bukuteks" class="space-y-7">
+        <!-- Kepala Buku Teks -->
+        <div class="rounded-2xl bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder overflow-hidden shadow-sm">
+          <div class="bg-kssm-maroon text-white px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold tracking-wider uppercase">
+            <span><i class="fa-solid fa-landmark-dome mr-1.5"></i>Kurikulum Standard Sekolah Menengah (KSSM)</span>
+            <span>Fokus Ramalan SPM 2026 • Tingkatan 4 &amp; 5</span>
+          </div>
+          <div class="p-6 sm:p-8">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-teks-ink dark:text-stone-100 leading-snug mb-2">
+              Sejarah: Nota Lengkap Format Buku Teks SPM 2026
             </h2>
-            <p class="text-stone-300 text-sm sm:text-base leading-relaxed mb-6">
-              “Sejarah bukan sekadar menghafal tarikh dan nama, tetapi memahami bagaimana setiap keputusan membentuk negara kita hari ini.” Lengkap dengan <strong>Kata Kunci Wajib K1</strong>, <strong>Kupasan Fakta-Huraian-Contoh</strong>, dan <strong>Rantaian Sebab-Akibat</strong>.
+            <p class="text-sm text-teks-muted dark:text-stone-300 leading-relaxed mb-5">
+              Disusun mengikut gaya penulisan halaman buku teks rasmi — merangkumi <strong>Standard Pembelajaran (SP)</strong>, <strong>Teks Utama Berfakta</strong>, kotak <strong>Cakna Fakta &amp; Kata Kunci</strong>, <strong>Imbas Kembali / KBAT</strong>, serta <strong>Sudut Glosari</strong>.
             </p>
-            <div class="flex flex-wrap gap-3">
-              <button onclick="switchMode('flashcards')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm transition shadow-sm">
-                <i class="fa-solid fa-layer-group mr-1.5"></i>Uji Hafalan Kad Imbas
+            <div class="flex flex-wrap gap-2.5">
+              <button onclick="tukarTab('glosari')" class="px-4 py-2 rounded-xl bg-kssm-navy text-white text-xs font-bold hover:opacity-95 transition">
+                <i class="fa-solid fa-spell-check mr-1.5"></i>Semak Glosari &amp; Istilah Penting
               </button>
-              <button onclick="switchMode('quiz')" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-100 border border-stone-700 font-bold text-xs sm:text-sm transition">
-                <i class="fa-solid fa-bolt mr-1.5 text-amber-400"></i>Latihan Kuiz Kertas 1
+              <button onclick="tukarTab('latihan')" class="px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold hover:opacity-95 transition">
+                <i class="fa-solid fa-file-pen mr-1.5"></i>Cuba Latihan Kertas 1 &amp; Kertas 2
               </button>
-            </div>
-          </div>
-          <!-- Decorative Accent -->
-          <div class="hidden sm:block absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-crimson/20 blur-3xl"></div>
-          <div class="hidden sm:block absolute right-12 top-8 text-stone-800/60 text-9xl font-serif select-none pointer-events-none">26</div>
-        </div>
-
-        <!-- Legend Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder p-3.5 rounded-2xl flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-crimson/10 text-crimson flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-key text-sm"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold">Kata Kunci K1</p>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400">Jawapan tepat objektif</p>
-            </div>
-          </div>
-          <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder p-3.5 rounded-2xl flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-book-bookmark text-sm"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold">Kupasan F+H+C</p>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400">Fakta, Huraian, Contoh</p>
-            </div>
-          </div>
-          <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder p-3.5 rounded-2xl flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-diagram-project text-sm"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold">Rantaian Aliran</p>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400">Sebab ➔ Peristiwa ➔ Kesan</p>
-            </div>
-          </div>
-          <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder p-3.5 rounded-2xl flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-lightbulb text-sm"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold">Sudut Pemeriksa</p>
-              <p class="text-[11px] text-stone-500 dark:text-stone-400">Tip KBAT & elak perangkap</p>
             </div>
           </div>
         </div>
 
-        <!-- Chapters Container -->
-        <div id="notes-container" class="space-y-8">
-          <!-- Rendered dynamically via JS -->
+        <!-- Bekas Bab Buku Teks -->
+        <div id="bekas-bab" class="space-y-8"></div>
+      </section>
+
+      <!-- HALAMAN 2: GLOSARI & ISTILAH BUKU TEKS -->
+      <section id="halaman-glosari" class="hidden space-y-6">
+        <div class="rounded-2xl bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder p-6 sm:p-8 shadow-sm">
+          <div class="border-b border-teks-border dark:border-teks-darkBorder pb-4 mb-6">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-kssm-maroon dark:text-amber-400">Rujukan Istilah &amp; Konsep</span>
+            <h2 class="font-serif text-2xl font-bold mt-1">Glosari Istilah Utama Sejarah SPM 2026</h2>
+            <p class="text-xs sm:text-sm text-teks-muted dark:text-stone-400 mt-1">
+              Kamus ringkas istilah penting yang sering keluar dalam soalan objektif dan struktur buku teks.
+            </p>
+          </div>
+          <div id="bekas-glosari" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
       </section>
 
-      <!-- VIEW 2: INTERACTIVE FLASHCARDS VIEW -->
-      <section id="view-flashcards" class="hidden space-y-6">
-        <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder rounded-3xl p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <!-- HALAMAN 3: LATIHAN KERTAS 1 & KERTAS 2 -->
+      <section id="halaman-latihan" class="hidden space-y-6">
+        <!-- Latihan Kertas 1 -->
+        <div class="rounded-2xl bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-teks-border dark:border-teks-darkBorder pb-4 mb-6">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-crimson dark:text-amber-400">Mod Hafalan Aktif</span>
-              <h2 class="font-serif text-2xl font-bold">Kad Imbas Kata Kunci Wajib (40 Kad)</h2>
-            </div>
-            <div class="flex items-center gap-2">
-              <select id="flashcard-filter" onchange="resetFlashcards()" class="px-3 py-2 rounded-xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder text-xs font-bold">
-                <option value="ALL">Semua Tingkatan (40 Kad)</option>
-                <option value="T4">Tingkatan 4 Sahaja (20 Kad)</option>
-                <option value="T5">Tingkatan 5 Sahaja (20 Kad)</option>
-              </select>
-              <button onclick="shuffleFlashcards()" class="px-3 py-2 rounded-xl bg-stone-900 dark:bg-amber-500 text-white dark:text-stone-950 text-xs font-bold hover:opacity-90 transition">
-                <i class="fa-solid fa-shuffle mr-1"></i>Rawak
-              </button>
-            </div>
-          </div>
-
-          <!-- Flashcard Box -->
-          <div class="max-w-2xl mx-auto">
-            <div class="flex justify-between items-center text-xs font-bold text-stone-500 dark:text-stone-400 mb-3">
-              <span id="fc-counter">Kad 1 daripada 40</span>
-              <span id="fc-badge" class="px-2.5 py-1 rounded-full bg-crimson/10 text-crimson dark:bg-amber-500/20 dark:text-amber-300">Tingkatan 4 • Bab 1</span>
-            </div>
-
-            <div onclick="flipFlashcard()" id="flashcard-box" class="cursor-pointer min-h-[280px] sm:min-h-[320px] rounded-3xl bg-paper-light dark:bg-paper-dark border-2 border-paper-border dark:border-paper-darkBorder hover:border-crimson dark:hover:border-amber-500 p-6 sm:p-10 flex flex-col items-center justify-center text-center shadow-md transition-all duration-300 select-none">
-              <div id="fc-front" class="space-y-4">
-                <span class="inline-block px-3 py-1 rounded-full bg-stone-200 dark:bg-stone-800 text-[11px] font-bold uppercase tracking-wider text-stone-600 dark:text-stone-300">Soalan / Konsep Utama</span>
-                <h3 id="fc-question" class="font-serif text-xl sm:text-2xl font-bold leading-snug">
-                  Bagaimanakah strategi perluasan kuasa Kesultanan Melayu Melaka dijalankan?
-                </h3>
-                <p class="text-xs text-stone-400 pt-4"><i class="fa-solid fa-hand-pointer mr-1"></i>Klik kad untuk lihat jawapan & kata kunci</p>
-              </div>
-
-              <div id="fc-back" class="hidden space-y-4">
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider">Kata Kunci Wajib SPM</span>
-                <h3 id="fc-answer" class="font-serif text-xl sm:text-2xl font-bold text-crimson dark:text-amber-400 leading-snug">
-                  Peperangan, penaklukan, dan naungan/persahabatan.
-                </h3>
-                <p id="fc-elaboration" class="text-sm text-stone-600 dark:text-stone-300 max-w-lg mx-auto leading-relaxed">
-                  Melaka menewaskan negeri seperti Pahang dan Kampar melalui peperangan, serta memberi perlindungan (naungan) kepada negeri kecil.
-                </p>
-              </div>
-            </div>
-
-            <!-- Controls -->
-            <div class="flex items-center justify-between gap-4 mt-6">
-              <button onclick="prevFlashcard()" class="flex-1 py-3 rounded-xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder font-bold text-sm hover:border-stone-400 transition">
-                <i class="fa-solid fa-arrow-left mr-2"></i>Sebelumnya
-              </button>
-              <button onclick="flipFlashcard()" class="px-6 py-3 rounded-xl bg-stone-200 dark:bg-stone-800 font-bold text-sm hover:opacity-80 transition">
-                <i class="fa-solid fa-rotate mr-1.5"></i>Terbalikkan
-              </button>
-              <button onclick="nextFlashcard()" class="flex-1 py-3 rounded-xl bg-crimson text-white font-bold text-sm hover:opacity-90 transition">
-                Seterusnya<i class="fa-solid fa-arrow-right ml-2"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 3: QUICK QUIZ KERTAS 1 VIEW -->
-      <section id="view-quiz" class="hidden space-y-6">
-        <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder rounded-3xl p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-paper-border dark:border-paper-darkBorder">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-crimson dark:text-amber-400">Simulasi Kertas 1 SPM 2026</span>
-              <h2 class="font-serif text-2xl font-bold">Kuiz Kilat Ramalan Sejarah</h2>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-kssm-navy dark:text-amber-400">Praktis Kendiri • Kertas 1</span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold">Soalan Objektif Ramalan SPM 2026</h2>
             </div>
             <div class="flex items-center gap-3">
-              <div class="px-4 py-2 rounded-xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder text-xs font-bold">
-                Skor Semasa: <span id="quiz-score" class="text-crimson dark:text-amber-400 text-sm ml-1">0</span> / <span id="quiz-total">10</span>
+              <div class="px-3.5 py-2 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder text-xs font-bold">
+                Markah: <span id="markah-k1" class="text-kssm-maroon dark:text-amber-400 text-sm">0</span> / <span id="jumlah-k1">10</span>
               </div>
-              <button onclick="startNewQuiz()" class="px-4 py-2 rounded-xl bg-stone-900 dark:bg-amber-500 text-white dark:text-stone-950 text-xs font-bold hover:opacity-90 transition">
-                <i class="fa-solid fa-rotate-right mr-1.5"></i>Set Soalan Baharu
+              <button onclick="janaSoalanK1()" class="px-3.5 py-2 rounded-xl bg-kssm-navy text-white text-xs font-bold hover:opacity-95 transition">
+                <i class="fa-solid fa-rotate mr-1"></i>Soalan Baharu
               </button>
             </div>
           </div>
-
-          <div id="quiz-container" class="mt-6 space-y-6">
-            <!-- Rendered dynamically via JS -->
-          </div>
+          <div id="bekas-k1" class="space-y-5"></div>
         </div>
-      </section>
 
-      <!-- VIEW 4: KERTAS 2 WORKSHOP (STRUKTUR & ESEI KBAT) -->
-      <section id="view-kertas2" class="hidden space-y-6">
-        <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder rounded-3xl p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-paper-border dark:border-paper-darkBorder">
+        <!-- Latihan Kertas 2 -->
+        <div class="rounded-2xl bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-teks-border dark:border-teks-darkBorder pb-4 mb-6">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-crimson dark:text-amber-400">Bengkel Penulisan Kertas 2 (Fakta + Huraian + Contoh)</span>
-              <h2 class="font-serif text-2xl font-bold">Nota &amp; Latihan Kertas 2 Sejarah SPM 2026</h2>
-              <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-400 mt-1">
-                Latih penulisan isi tersusun menggunakan kerangka <strong>Fakta (F)</strong>, <strong>Huraian (H)</strong>, dan <strong>Contoh (C)</strong>, kemudian semak skema rujukan &amp; kata kunci wajib.
-              </p>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-kssm-maroon dark:text-amber-400">Praktis Kendiri • Kertas 2 (Struktur &amp; KBAT)</span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold">Latihan Berpandukan Fakta, Huraian &amp; Contoh</h2>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <select id="k2-form-filter" onchange="renderKertas2()" class="px-3 py-2 rounded-xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder text-xs font-bold">
-                <option value="ALL">Semua Bab (T4 &amp; T5)</option>
-                <option value="T4">Tingkatan 4 Sahaja</option>
-                <option value="T5">Tingkatan 5 Sahaja</option>
-              </select>
-            </div>
+            <select id="penapis-k2" onchange="paparK2()" class="px-3 py-2 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder text-xs font-bold">
+              <option value="SEMUA">Semua Bab (T4 &amp; T5)</option>
+              <option value="T4">Tingkatan 4</option>
+              <option value="T5">Tingkatan 5</option>
+            </select>
           </div>
-
-          <!-- Formula Bar for Paper 2 -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">
-            <div class="p-4 rounded-2xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder">
-              <span class="text-xs font-extrabold text-crimson dark:text-amber-400 block mb-1">1. FAKTA (F)</span>
-              <p class="text-xs text-stone-600 dark:text-stone-300">Nyatakan kata kunci atau isi utama yang tepat mengikut kehendak tugasan soalan.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder">
-              <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400 block mb-1">2. HURAIAN (H)</span>
-              <p class="text-xs text-stone-600 dark:text-stone-300">Jelaskan bagaimana, mengapa, atau kesan isi tersebut dengan ayat lengkap dan jelas.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder">
-              <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-400 block mb-1">3. CONTOH (C) &amp; KBAT</span>
-              <p class="text-xs text-stone-600 dark:text-stone-300">Sertakan tokoh, peristiwa, akta, atau aplikasi semasa yang relevan untuk markah penuh.</p>
-            </div>
-          </div>
-
-          <div id="k2-container" class="space-y-6">
-            <!-- Rendered dynamically via JS -->
-          </div>
+          <div id="bekas-k2" class="space-y-5"></div>
         </div>
       </section>
 
@@ -388,642 +254,563 @@
 
   <script>
     // =========================================================================
-    // PANGKALAN DATA LENGKAP NOTA RAMALAN SEJARAH SPM 2026 (20 BAB: T4 & T5)
+    // DATA NOTA FORMAT BUKU TEKS KSSM (20 BAB: TINGKATAN 4 & TINGKATAN 5)
     // =========================================================================
-    const sejarahData = [
+    const dataBukuTeks = [
       {
-        id: "t4-b1",
-        form: "T4",
-        bab: "Bab 1",
-        title: "Warisan Negara Bangsa",
-        theme: "Kesultanan Melayu Melaka & Asas Perundangan",
-        subtopics: [
+        id: "t4-1", tingkatan: "T4", bab: "Bab 1",
+        tajuk: "Warisan Negara Bangsa",
+        sp: "1.1 Ciri-ciri Negara Bangsa Alam Melayu & 1.2 Undang-Undang Kesultanan Melayu Melaka",
+        perenggan: [
           {
-            heading: "1.1 Strategi Perluasan Kuasa Kesultanan Melayu Melaka",
-            keyword: "Peperangan, penaklukan, naungan, dan persahabatan",
-            fhc: "Kesultanan Melayu Melaka membina empayar yang luas di Alam Melayu melalui gabungan strategi ketenteraan dan diplomasi pintar. Melalui peperangan dan penaklukan, Melaka menewaskan negeri yang enggan tunduk seperti Pahang, Kampar, Inderagiri, dan Siak. Melalui naungan dan persahabatan pula, negeri kecil memohon perlindungan Melaka bagi mengelak ancaman luar (seperti Siam), manakala hubungan dengan kerajaan besar (Majapahit & Pasai) diperkukuh melalui perkahwinan diraja.",
-            chain: "Keperluan Jamin Keselamatan Selat ➔ Peperangan, Penaklukan & Naungan ➔ Empayar Melaka Unggul",
-            tip: "Soalan Kertas 1 sering menguji cara perluasan kuasa Melaka. Pastikan anda memilih 'Peperangan' atau 'Naungan' dan bukannya penjajahan ekonomi moden."
+            subtajuk: "1.1 Strategi Perluasan Kuasa Kesultanan Melayu Melaka",
+            teks: "Kesultanan Melayu Melaka meluaskan pengaruh dan wilayah taklukan melalui peperangan, penaklukan serta hubungan naungan dan persahabatan. Melalui peperangan dan penaklukan, Melaka menewaskan negeri seperti Pahang, Kampar, Inderagiri dan Siak. Melalui naungan dan persahabatan pula, negeri-negeri kecil memohon perlindungan Melaka bagi menjamin keselamatan daripada ancaman luar, manakala hubungan diplomatik dengan kerajaan besar diperkukuh melalui perkahwinan diraja.",
+            caknaFakta: "Peperangan, penaklukan, dan naungan/persahabatan.",
+            kbat: "Mengapakah pendekatan diplomatik dan naungan penting selain kekuatan ketenteraan dalam membina kestabilan empayar? Jelaskan."
           },
           {
-            heading: "1.2 Keunggulan Undang-Undang: Hukum Kanun Melaka (Fasal 30)",
-            keyword: "Pengharaman amalan riba dan syarat sah urus niaga",
-            fhc: "Hukum Kanun Melaka mengandungi 44 fasal yang menjamin keadilan sosial dan kelancaran perdagangan. Fasal 30 memberi tumpuan khusus kepada peraturan urus niaga dengan menetapkan syarat-syarat sah berjual beli, peraturan timbang sukat yang adil, serta menegaskan pengharaman amalan riba (faedah yang menindas) dalam setiap transaksi perniagaan.",
-            chain: "Penguatkuasaan Fasal 30 Hukum Kanun Melaka ➔ Urus Niaga Adil Tanpa Riba ➔ Keyakinan Pedagang Asing",
-            tip: "Jika soalan menyebut 'Fasal 30 Hukum Kanun Melaka', terus cari kata kunci berkaitan perdagangan, jual beli, dan pengharaman riba."
+            subtajuk: "1.2 Hukum Kanun Melaka (Fasal 30)",
+            teks: "Hukum Kanun Melaka mengandungi fasal yang menyeluruh bagi menjamin ketenteraman dan keadilan dalam masyarakat serta perdagangan. Fasal 30 secara khusus mengatur peraturan urus niaga dan perdagangan, menetapkan syarat sah berjual beli serta menegaskan pengharaman amalan riba bagi mengelakkan penindasan ekonomi.",
+            caknaFakta: "Fasal 30 Hukum Kanun Melaka: Pengharamam amalan riba dan peraturan jual beli.",
+            kbat: "Bagaimanakah penguatkuasaan undang-undang perdagangan yang adil dapat menarik minat pedagang luar ke sesebuah pelabuhan?"
           }
+        ],
+        glosari: [
+          { istilah: "Naungan", maksud: "Perlindungan politik dan keselamatan yang diberikan oleh pemerintah kuasa besar kepada wilayah yang bernaung di bawahnya." },
+          { istilah: "Riba", maksud: "Tambahan bayaran atau faedah yang dikenakan dalam pinjaman atau urus niaga yang ditegah dalam peraturan perdagangan Islam." }
         ]
       },
       {
-        id: "t4-b2",
-        form: "T4",
-        bab: "Bab 2",
-        title: "Kebangkitan Nasionalisme",
-        theme: "Gerakan Pan-Islamisme & Intelektual Tempatan",
-        subtopics: [
+        id: "t4-2", tingkatan: "T4", bab: "Bab 2",
+        tajuk: "Kebangkitan Nasionalisme",
+        sp: "2.1 Maksud & Perkembangan Nasionalisme serta 2.2 Perjuangan Melalui Pendidikan dan Akhbar",
+        perenggan: [
           {
-            heading: "2.1 Gerakan Pan-Islamisme (Al-Urwah al-Wuthqa)",
-            keyword: "Penyatuan persaudaraan umat Islam (ukhuwah Islamiyah)",
-            fhc: "Gerakan pemulihan Islam di Timur Tengah dipelopori oleh Sayyid Jamal al-Din al-Afghani dan Syeikh Muhammad Abduh. Mereka menerbitkan akhbar Al-Urwah al-Wuthqa (Ikatan yang Teguh) yang menyeru penyatuan persaudaraan umat Islam di seluruh dunia tanpa mengira sempadan geografi untuk bangkit menentang imperialisme Barat. Idea ini disebarkan di Tanah Melayu oleh Kaum Muda melalui akhbar Al-Imam.",
-            chain: "Penjajahan Kuasa Barat Terhadap Dunia Islam ➔ Seruan Al-Urwah al-Wuthqa ➔ Penyatuan Persaudaraan Umat Islam",
-            tip: "Kaitkan Al-Urwah al-Wuthqa dengan kesedaran agama dan perpaduan ummah menentang penjajah Barat."
+            subtajuk: "2.1 Gerakan Pan-Islamisme (Al-Urwah al-Wuthqa)",
+            teks: "Gerakan pemulihan Islam yang diterajui oleh tokoh pemikir seperti Sayyid Jamal al-Din al-Afghani dan Syeikh Muhammad Abduh menerbitkan akhbar Al-Urwah al-Wuthqa. Gerakan Pan-Islamisme menyeru penyatuan persaudaraan umat Islam di seluruh dunia untuk bangkit menentang penjajahan kuasa Barat dan memajukan umat.",
+            caknaFakta: "Al-Urwah al-Wuthqa: Menyeru penyatuan persaudaraan umat Islam.",
+            kbat: "Bagaimanakah semangat persaudaraan sejagat dapat memperkukuh jati diri masyarakat dalam menghadapi cabaran luar?"
           },
           {
-            heading: "2.2 Peranan Institusi Pendidikan (MCKK & SITC)",
-            keyword: "Melahirkan golongan pemimpin dan intelektual nasionalis",
-            fhc: "MCKK (Malay College Kuala Kangsar) melatih anak-anak bangsawan Melayu dalam pentadbiran moden yang kemudiannya menggunakan jawatan mereka untuk membela nasib bangsa. SITC (Sultan Idris Training College) pula menjadi medan perbincangan guru-guru Melayu seperti Za'ba dan Abdul Hadi Hassan, serta menubuhkan Pejabat Karang Mengarang untuk menyemarakkan semangat kebangsaan.",
-            chain: "Pendedahan Ilmu di MCKK & SITC ➔ Kesedaran Hak & Maruah Bangsa ➔ Melahirkan Golongan Pemimpin",
-            tip: "Kedua-dua institusi ini (MCKK & SITC) berkongsi impak utama yang sama dalam peperiksaan: melahirkan golongan pemimpin dan intelektual."
+            subtajuk: "2.2 Peranan Institusi Pendidikan (MCKK & SITC)",
+            teks: "Institusi pendidikan seperti Maktab Melayu Kuala Kangsar (MCKK) dan Maktab Perguruan Sultan Idris (SITC) berperanan penting melahirkan golongan pemimpin serta intelektual tempatan. Tokoh lepasan institusi ini menyumbang tenaga dan pemikiran untuk menyedarkan masyarakat tentang hak, bahasa, dan kemajuan bangsa.",
+            caknaFakta: "MCKK & SITC: Melahirkan golongan pemimpin dan intelektual.",
+            kbat: "Mengapakah pendidikan menjadi pemangkin utama dalam melahirkan pemimpin yang berwawasan?"
           }
+        ],
+        glosari: [
+          { istilah: "Pan-Islamisme", maksud: "Gerakan menyeru penyatuan persaudaraan umat Islam di seluruh dunia bagi menentang penjajahan Barat." },
+          { istilah: "Intelektual", maksud: "Golongan berpendidikan dan berilmu yang berperanan memimpin pemikiran serta kesedaran masyarakat." }
         ]
       },
       {
-        id: "t4-b3",
-        form: "T4",
-        bab: "Bab 3",
-        title: "Konflik Dunia & Pendudukan Jepun",
-        theme: "Deklarasi Woodrow Wilson & Gerila Anti-Jepun",
-        subtopics: [
+        id: "t4-3", tingkatan: "T4", bab: "Bab 3",
+        tajuk: "Konflik Dunia dan Pendudukan Jepun di Negara Kita",
+        sp: "3.1 Nasionalisme di Negara Kita Selepas Perang Dunia Pertama & 3.2 Penentangan terhadap Jepun",
+        perenggan: [
           {
-            heading: "3.1 Deklarasi 14 Perkara Woodrow Wilson (Perang Dunia Pertama)",
-            keyword: "Sempadan negara berasaskan bangsa & hak menentukan nasib sendiri",
-            fhc: "Selepas Perang Dunia Pertama (1914–1918), Presiden Amerika Syarikat, Woodrow Wilson, mengemukakan Deklarasi 14 Perkara sebagai asas rundingan damai di Persidangan Damai Paris. Deklarasi ini menetapkan prinsip hak rakyat menentukan nasib sendiri (self-determination) dan pembentukan sempadan negara berasaskan bangsa, yang membawa kepada kemunculan negara bangsa baharu seperti Poland dan Czechoslovakia.",
-            chain: "Tamat Perang Dunia Pertama ➔ Deklarasi 14 Perkara Woodrow Wilson ➔ Sempadan Negara Berasaskan Bangsa",
-            tip: "Ingat formula: Woodrow Wilson = Sempadan negara berasaskan bangsa."
+            subtajuk: "3.1 Deklarasi 14 Perkara Woodrow Wilson",
+            teks: "Selepas Perang Dunia Pertama, Presiden Amerika Syarikat, Woodrow Wilson, mengemukakan Deklarasi 14 Perkara yang menekankan hak menentukan nasib sendiri bagi setiap negara bangsa serta pembentukan sempadan negara berasaskan bangsa.",
+            caknaFakta: "Deklarasi Woodrow Wilson: Sempadan negara berasaskan bangsa.",
+            kbat: "Mengapakah penentuan sempadan berasaskan bangsa penting dalam mengurangkan konflik wilayah?"
           },
           {
-            heading: "3.2 Kerjasama Force 136 dan Gerila Melayu Menentang Jepun",
-            keyword: "Aktiviti sabotaj dan penyebaran propaganda",
-            fhc: "Unit khas tentera British (Force 136) menyusup masuk ke Tanah Melayu untuk membekalkan senjata, latihan ketenteraan, dan alat perhubungan kepada pasukan gerila tempatan seperti Askar Melayu Setia (AMS) dan Wataniah Pahang. Mereka bekerjasama menjalankan aktiviti sabotaj (memusnahkan jambatan dan landasan kereta api Jepun) serta penyebaran propaganda anti-Jepun bagi melemahkan moral musuh.",
-            chain: "Kezaliman Pentadbiran Tentera Jepun ➔ Kerjasama Force 136 & Gerila Melayu ➔ Sabotaj & Penyebaran Propaganda",
-            tip: "Soalan aneka pilihan kompleks (I, II, III, IV) kerap menguji bentuk kerjasama Force 136 dan gerila Melayu. Pilih 'sabotaj' dan 'penyebaran propaganda'."
+            subtajuk: "3.2 Kerjasama Force 136 dan Gerila Melayu",
+            teks: "Semasa pendudukan Jepun, pasukan khas Force 136 bekerjasama dengan pasukan gerila tempatan seperti Askar Melayu Setia dan Wataniah Pahang. Kerjasama ini merangkumi aktiviti sabotaj terhadap kelengkapan serta infrastruktur musuh dan penyebaran propaganda anti-Jepun.",
+            caknaFakta: "Force 136 & Gerila Melayu: Aktiviti sabotaj dan penyebaran propaganda.",
+            kbat: "Apakah iktibar kerjasama pasukan tempatan dan sekutu dalam mempertahankan tanah air daripada penjajahan?"
           }
+        ],
+        glosari: [
+          { istilah: "Sabotaj", maksud: "Tindakan melemahkan atau merosakkan kemudahan, bekalan, dan pergerakan pihak musuh secara terancang." },
+          { istilah: "Propaganda", maksud: "Penyebaran maklumat atau idea secara meluas untuk mempengaruhi sikap dan semangat masyarakat." }
         ]
       },
       {
-        id: "t4-b4",
-        form: "T4",
-        bab: "Bab 4",
-        title: "Era Peralihan Kuasa British",
-        theme: "Bantahan Malayan Union & Penyerahan Sarawak 1946",
-        subtopics: [
+        id: "t4-4", tingkatan: "T4", bab: "Bab 4",
+        tajuk: "Era Peralihan Kuasa British di Negara Kita",
+        sp: "4.1 Malayan Union & 4.2 Penyerahan Sarawak kepada Kerajaan British",
+        perenggan: [
           {
-            heading: "4.1 Penentangan Hebat Terhadap Malayan Union (1946)",
-            keyword: "Syarat kewarganegaraan dilonggarkan (prinsip jus soli)",
-            fhc: "Orang Melayu bangkit menentang Malayan Union secara besar-besaran kerana syarat kewarganegaraan dilonggarkan secara meluas melalui prinsip jus soli (kerakyatan automatik berdasarkan tempat lahir), di samping penghakisan kedaulatan Raja-raja Melayu. Hal ini membimbangkan orang Melayu kerana jumlah penduduk imigran akan melebihi peribumi dan mengancam status quo tanah air.",
-            chain: "Pengenalan Prinsip Jus Soli ➔ Kewarganegaraan Dilonggarkan ➔ Penentangan Orang Melayu & Penubuhan UMNO",
-            tip: "Punca utama bantahan rakyat terhadap Malayan Union dalam Kertas 1 merujuk terus kepada syarat kewarganegaraan yang dilonggarkan."
+            subtajuk: "4.1 Bantahan Terhadap Malayan Union",
+            teks: "Pelaksanaan Malayan Union pada tahun 1946 mendapat penentangan hebat daripada orang Melayu kerana syarat kewarganegaraan dilonggarkan melalui prinsip jus soli, selain mengurangkan kuasa Raja-raja Melayu. Keadaan ini mengancam kedudukan istimewa orang Melayu dan ketuanan Melayu.",
+            caknaFakta: "Bantahan Malayan Union: Syarat kewarganegaraan dilonggarkan (jus soli).",
+            kbat: "Bagaimanakah kesatuan rakyat mampu menggagalkan dasar yang tidak mengambil kira kepentingan penduduk asal?"
           },
           {
-            heading: "4.2 Penyerahan Sarawak oleh Charles Vyner Brooke (1946)",
-            keyword: "Masalah pewarisan takhta dan masalah kewangan",
-            fhc: "Raja Putih Sarawak ketiga, Charles Vyner Brooke, menyerahkan Sarawak kepada kerajaan British sebagai tanah jajahan mahkota atas dua sebab kritikal: (1) Masalah pewarisan takhta kerana beliau semakin tua dan uzur namun tiada waris lelaki (enggan menyerahkan takhta kepada Anthony Brooke); dan (2) Masalah kewangan kerana Sarawak musnah teruk akibat perang dan beliau kekurangan dana untuk memulihkan ekonomi negeri.",
-            chain: "Tiada Waris Lelaki + Kemusnahan Perang ➔ Masalah Pewarisan Takhta & Kewangan ➔ Penyerahan Sarawak kepada British",
-            tip: "Hafal pasangan sebab penyerahan Sarawak: Masalah pewarisan takhta DAN masalah kewangan."
+            subtajuk: "4.2 Penyerahan Sarawak oleh Charles Vyner Brooke (1946)",
+            teks: "Charles Vyner Brooke menyerahkan Sarawak kepada kerajaan British kerana masalah pewarisan takhta berikutan ketiadaan waris lelaki yang layak menggantikannya, serta masalah kewangan yang meruncing untuk memulihkan Sarawak selepas perang.",
+            caknaFakta: "Penyerahan Sarawak: Masalah pewarisan takhta dan masalah kewangan.",
+            kbat: "Mengapakah kestabilan ekonomi dan perancangan pewarisan kepimpinan penting bagi sesebuah pemerintahan?"
           }
+        ],
+        glosari: [
+          { istilah: "Jus soli", maksud: "Prinsip pemberian kewarganegaraan berdasarkan tempat lahir seseorang individu." },
+          { istilah: "Tanah Jajahan Mahkota", maksud: "Status negeri yang diletakkan di bawah pemerintahan langsung kerajaan British melalui Gabenor." }
         ]
       },
       {
-        id: "t4-b5",
-        form: "T4",
-        bab: "Bab 5",
-        title: "Persekutuan Tanah Melayu 1948",
-        theme: "Faktor Sokongan British & Kedaulatan Sultan",
-        subtopics: [
+        id: "t4-5", tingkatan: "T4", bab: "Bab 5",
+        tajuk: "Persekutuan Tanah Melayu 1948",
+        sp: "5.1 Latar Belakang & 5.2 Ciri-ciri Utama Perjanjian Persekutuan Tanah Melayu 1948",
+        perenggan: [
           {
-            heading: "5.1 Faktor British Menyokong Pembentukan PTM 1948",
-            keyword: "Mewujudkan kestabilan politik dan keamanan",
-            fhc: "Penentangan berterusan oleh orang Melayu pimpinan UMNO dan Raja-raja Melayu terhadap Malayan Union telah melumpuhkan pentadbiran dan menjejaskan pemulihan sektor ekonomi (bijih timah dan getah). British menyedari mereka perlu berkompromi untuk memulihkan keamanan awam serta mewujudkan kestabilan politik demi melindungi pelaburan mereka dan menyekat pengaruh gerakan radikal.",
-            chain: "Penentangan Hebat Malayan Union ➔ Keperluan Mewujudkan Kestabilan Politik ➔ Pembentukan PTM 1948",
-            tip: "British menggantikan Malayan Union dengan PTM 1948 bukan kerana simpati semata-mata, tetapi untuk mewujudkan kestabilan politik dan ekonomi."
+            subtajuk: "5.1 Faktor British Menyokong Persekutuan Tanah Melayu 1948",
+            teks: "British menyokong pembentukan Persekutuan Tanah Melayu 1948 bagi memulihkan keamanan serta mewujudkan kestabilan politik dan ekonomi selepas penentangan meluas terhadap Malayan Union.",
+            caknaFakta: "Sokongan British PTM 1948: Mewujudkan kestabilan politik.",
+            kbat: "Mengapakah kestabilan politik menjadi prasyarat utama kepada pemulihan ekonomi sesebuah negara?"
           },
           {
-            heading: "5.2 Bidang Kuasa Sultan dalam PTM 1948",
-            keyword: "Memperkenankan rang undang-undang negeri",
-            fhc: "Perjanjian PTM 1948 mengembalikan semula kedudukan dan kedaulatan Raja-raja Melayu sebagai Raja Berperlembagaan. Di peringkat negeri, Sultan mempunyai kuasa perundangan dan eksekutif yang jelas untuk memperkenankan rang undang-undang yang telah diluluskan oleh Dewan Undangan Negeri sebelum undang-undang tersebut dapat dikuatkuasakan.",
-            chain: "Pemulihan Kedaulatan Raja dalam PTM 1948 ➔ Kuasa Sultan di Peringkat Negeri ➔ Memperkenankan Rang Undang-Undang",
-            tip: "Bezakan kuasa Sultan dengan kuasa Pesuruhjaya Tinggi British. Sultan memperkenankan rang undang-undang negeri."
+            subtajuk: "5.2 Kuasa Sultan dalam Persekutuan Tanah Melayu 1948",
+            teks: "Di bawah Perjanjian Persekutuan Tanah Melayu 1948, kedudukan Raja-raja Melayu dipulihkan. Di peringkat negeri, Sultan mempunyai kuasa memperkenankan rang undang-undang yang diluluskan oleh Dewan Negeri.",
+            caknaFakta: "Kuasa Sultan PTM 1948: Memperkenankan rang undang-undang.",
+            kbat: "Apakah kepentingan mengekalkan institusi beraja dalam sistem pentadbiran negeri?"
           }
+        ],
+        glosari: [
+          { istilah: "Persekutuan", maksud: "Penyatuan beberapa buah negeri di bawah satu kerajaan pusat dengan pembahagian kuasa tertentu." },
+          { istilah: "Rang Undang-Undang", maksud: "Draf undang-undang yang dibahaskan dan diluluskan sebelum diperkenankan menjadi undang-undang." }
         ]
       },
       {
-        id: "t4-b6",
-        form: "T4",
-        bab: "Bab 6",
-        title: "Ancaman Komunis & Darurat",
-        theme: "Pengaruh PKI & Perang Saraf Sir Gerald Templer",
-        subtopics: [
+        id: "t4-6", tingkatan: "T4", bab: "Bab 6",
+        tajuk: "Ancaman Komunis dan Perisytiharan Darurat",
+        sp: "6.1 Ancaman Komunis & 6.2 Usaha Menangani Ancaman Komunis",
+        perenggan: [
           {
-            heading: "6.1 Penyebaran Ideologi Parti Komunis Indonesia (PKI)",
-            keyword: "Keinginan membentuk negara bangsa serumpun",
-            fhc: "Ejen-ejen Parti Komunis Indonesia (PKI) seperti Tan Malaka dan Alimin menyusup masuk ke Tanah Melayu selepas gagal dalam pemberontakan menentang Belanda di Indonesia (1926). Usaha menyebarkan fahaman komunis ini didorong oleh keinginan membentuk negara bangsa serumpun (gagasan Indonesia Raya) yang bebas daripada penjajahan Barat di bawah pengaruh mereka.",
-            chain: "Kegagalan Pemberontakan PKI di Indonesia ➔ Penyusupan ke Tanah Melayu ➔ Keinginan Membentuk Negara Bangsa",
-            tip: "Matlamat PKI menyebarkan pengaruh ke Tanah Melayu adalah didorong oleh keinginan membentuk negara bangsa."
+            subtajuk: "6.1 Penyebaran Pengaruh Parti Komunis Indonesia (PKI)",
+            teks: "Parti Komunis Indonesia (PKI) berusaha menyebarkan ideologi komunis dan gagasan serumpun ke Tanah Melayu didorong oleh keinginan membentuk negara bangsa di bawah pengaruh mereka.",
+            caknaFakta: "Pengaruh PKI: Keinginan membentuk negara bangsa.",
+            kbat: "Mengapakah ideologi ekstrem perlu dibendung bagi memastikan keselamatan negara terus terpelihara?"
           },
           {
-            heading: "6.2 Strategi Psikologi Sir Gerald Templer",
-            keyword: "Melaksanakan perang saraf (winning hearts and minds)",
-            fhc: "Pesuruhjaya Tinggi British, Sir Gerald Templer, melancarkan pendekatan psikologi yang dikenali sebagai perang saraf untuk memikat hati dan fikiran rakyat agar tidak menyokong komunis. Langkah ini merangkumi pengenalan Kawasan Hitam dan Kawasan Putih, pelonggaran syarat kewarganegaraan (1952), serta tawaran hadiah wang tunai lumayan bagi maklumat penangkapan pengganas komunis.",
-            chain: "Ancaman Gerila Komunis di Hutan ➔ Sir Gerald Templer Melaksanakan Perang Saraf ➔ Sokongan Rakyat Beralih kepada Kerajaan",
-            tip: "Apabila nama Sir Gerald Templer muncul dalam soalan Darurat, jawapan utamanya hampir pasti berkaitan 'melaksanakan perang saraf'."
+            subtajuk: "6.2 Strategi Sir Gerald Templer",
+            teks: "Sir Gerald Templer melancarkan perang saraf untuk memenangi hati dan fikiran rakyat melalui pengenalan kawasan hitam dan putih, pelonggaran syarat kewarganegaraan serta tawaran hadiah wang tunai bagi maklumat komunis.",
+            caknaFakta: "Sir Gerald Templer: Melaksanakan perang saraf.",
+            kbat: "Mengapakah pendekatan memenangi hati rakyat lebih berkesan berbanding tindakan ketenteraan semata-mata?"
           }
+        ],
+        glosari: [
+          { istilah: "Perang Saraf", maksud: "Strategi psikologi dan kemasyarakatan untuk mempengaruhi fikiran serta sokongan rakyat bagi melemahkan musuh." },
+          { istilah: "Kawasan Putih", maksud: "Kawasan yang diisytiharkan bebas daripada ancaman dan pengaruh komunis." }
         ]
       },
       {
-        id: "t4-b7",
-        form: "T4",
-        bab: "Bab 7",
-        title: "Usaha ke Arah Kemerdekaan",
-        theme: "Peranan CLC & Penyata Razak 1956",
-        subtopics: [
+        id: "t4-7", tingkatan: "T4", bab: "Bab 7",
+        tajuk: "Usaha ke Arah Kemerdekaan",
+        sp: "7.1 Kerjasama Kaum ke Arah Kemerdekaan & 7.2 Sistem Ahli dan Penyata Razak 1956",
+        perenggan: [
           {
-            heading: "7.1 Jawatankuasa Hubungan Antara Kaum (CLC — 1949)",
-            keyword: "Mewujudkan hubungan muhibah antara kaum & melatih penduduk tempatan dalam pentadbiran",
-            fhc: "CLC menghimpunkan pemimpin utama pelbagai kaum (seperti Dato' Onn Jaafar dan Tun Tan Cheng Lock) untuk merundingkan isu sensitif melalui semangat tolak ansur. Dua matlamat utama penubuhannya ialah mewujudkan hubungan muhibah antara kaum serta melatih penduduk tempatan dalam pentadbiran (yang membawa kepada pengenalan Sistem Ahli 1951) ke arah berkerajaan sendiri.",
-            chain: "Ketegangan Isu Perkauman Pascaperang ➔ Penubuhan CLC (1949) ➔ Hubungan Muhibah & Latih Pentadbiran Tempatan",
-            tip: "Ingat dua fokus utama CLC: muhibah kaum dan latihan pentadbiran tempatan."
+            subtajuk: "7.1 Jawatankuasa Hubungan Antara Kaum (CLC)",
+            teks: "Jawatankuasa Hubungan Antara Kaum (CLC) ditubuhkan untuk mewujudkan hubungan muhibah antara kaum dan melatih penduduk tempatan dalam pentadbiran ke arah berkerajaan sendiri.",
+            caknaFakta: "CLC: Mewujudkan hubungan muhibah antara kaum & melatih penduduk tempatan dalam pentadbiran.",
+            kbat: "Bagaimanakah semangat bertolak ansur antara kaum dapat memupuk keharmonian masyarakat majmuk?"
           },
           {
-            heading: "7.2 Penyata Jawatankuasa Pelajaran 1956 (Penyata Razak)",
-            keyword: "Menyeragamkan kandungan kurikulum sekolah",
-            fhc: "Dipengerusikan oleh Dato' Abdul Razak Hussein untuk menyatukan sistem pendidikan yang terpisah mengikut aliran vernakular. Penyata Razak memperkenalkan sistem persekolahan yang sama serta menyeragamkan kandungan kurikulum dan peperiksaan berorientasikan Tanah Melayu untuk memupuk semangat perpaduan nasional sejak di bangku sekolah.",
-            chain: "Sistem Pendidikan Vernakular Terpisah ➔ Penyata Razak 1956 ➔ Menyeragamkan Kandungan Kurikulum",
-            tip: "Inti pati utama Penyata Razak 1956 untuk perpaduan ialah menyeragamkan kandungan kurikulum."
+            subtajuk: "7.2 Penyata Jawatankuasa Pelajaran 1956 (Penyata Razak)",
+            teks: "Penyata Jawatankuasa Pelajaran 1956 memperkenalkan sistem persekolahan yang sama serta menyeragamkan kandungan kurikulum bagi memupuk perpaduan nasional.",
+            caknaFakta: "Penyata Razak 1956: Menyeragamkan kandungan kurikulum.",
+            kbat: "Mengapakah penyeragaman kurikulum penting dalam membina perpaduan generasi muda?"
           }
+        ],
+        glosari: [
+          { istilah: "Muhibah", maksud: "Semangat perpaduan, persefahaman, dan hubungan baik antara penduduk pelbagai kaum." },
+          { istilah: "Kurikulum", maksud: "Rangka kandungan mata pelajaran dan pembelajaran yang ditetapkan dalam sistem pendidikan." }
         ]
       },
       {
-        id: "t4-b8",
-        form: "T4",
-        bab: "Bab 8",
-        title: "Pilihan Raya",
-        theme: "Kemenangan Perikatan 1954 & Kabinet PRU 1955",
-        subtopics: [
+        id: "t4-8", tingkatan: "T4", bab: "Bab 8",
+        tajuk: "Pilihan Raya",
+        sp: "8.1 Perkembangan Pilihan Raya & 8.2 Penubuhan Majlis Perundangan Persekutuan",
+        perenggan: [
           {
-            heading: "8.1 Kemenangan Perikatan dalam Pilihan Raya Negeri 1954",
-            keyword: "Penerimaan kerjasama politik antara kaum",
-            fhc: "Gabungan UMNO-MCA (Perikatan) mencatat kemenangan luar biasa dengan memenangi 226 daripada 268 kerusi dalam Pilihan Raya Majlis Perundangan Negeri 1954. Kemenangan besar ini membuktikan penerimaan kerjasama politik antara kaum oleh rakyat di peringkat akar umbi, sekali gus mengukuhkan tuntutan kemerdekaan oleh Perikatan.",
-            chain: "Gabungan UMNO-MCA dalam PRN 1954 ➔ Kemenangan Besar 226/268 Kerusi ➔ Bukti Penerimaan Kerjasama Politik",
-            tip: "Kemenangan besar Perikatan tahun 1954 melambangkan penerimaan masyarakat terhadap kerjasama politik berbilang kaum."
+            subtajuk: "8.1 Kemenangan Perikatan dalam Pilihan Raya Negeri 1954",
+            teks: "Kemenangan besar gabungan Perikatan (UMNO-MCA) dalam Pilihan Raya Negeri 1954 membuktikan penerimaan kerjasama politik antara kaum oleh rakyat.",
+            caknaFakta: "Pilihan Raya Negeri 1954: Penerimaan kerjasama politik.",
+            kbat: "Apakah bukti bahawa rakyat menyokong politik permuafakatan pelbagai kaum sebelum merdeka?"
           },
           {
-            heading: "8.2 Pentadbiran Selepas Pilihan Raya Umum 1955",
-            keyword: "Pegawai British dikekalkan untuk mengurus kewangan",
-            fhc: "Walaupun Tunku Abdul Rahman dilantik sebagai Ketua Menteri dan membentuk barisan Kabinet pertama selepas PRU 1955, Tanah Melayu belum mencapai kemerdekaan penuh. Oleh itu, pegawai British masih dikekalkan untuk memegang jawatan strategik yang kritikal, terutamanya untuk mengurus kewangan (Setiausaha Kewangan) serta hal ehwal pertahanan dan keselamatan.",
-            chain: "Kemenangan Perikatan PRU 1955 ➔ Pembentukan Kabinet Pertama ➔ Pegawai British Kekal Mengurus Kewangan",
-            tip: "Selepas PRU 1955, British tidak berundur sepenuhnya; pegawai mereka masih mengurus kewangan dan keselamatan."
+            subtajuk: "8.2 Pentadbiran Selepas Pilihan Raya Umum 1955",
+            teks: "Selepas Pilihan Raya Umum 1955, pegawai British masih dikekalkan dalam jawatan tertentu termasuk mengurus kewangan serta hal ehwal pertahanan dan keselamatan.",
+            caknaFakta: "Selepas PRU 1955: Pegawai British masih mengurus kewangan.",
+            kbat: "Mengapakah peralihan kuasa pentadbiran dilakukan secara berperingkat?"
           }
+        ],
+        glosari: [
+          { istilah: "Parti Perikatan", maksud: "Gabungan parti politik pelbagai kaum (UMNO, MCA dan MIC) yang memperjuangkan kemerdekaan." },
+          { istilah: "Berkerajaan Sendiri", maksud: "Keadaan apabila penduduk tempatan diberi tanggungjawab mentadbir hal ehwal dalam negeri." }
         ]
       },
       {
-        id: "t4-b9",
-        form: "T4",
-        bab: "Bab 9",
-        title: "Perlembagaan PTM 1957",
-        theme: "Rundingan London 1956 & Terma Suruhanjaya Reid",
-        subtopics: [
+        id: "t4-9", tingkatan: "T4", bab: "Bab 9",
+        tajuk: "Perlembagaan Persekutuan Tanah Melayu 1957",
+        sp: "9.1 Usaha Rundingan Kemerdekaan & 9.2 Peranan Suruhanjaya Reid",
+        perenggan: [
           {
-            heading: "9.1 Rundingan Kemerdekaan di London (1956)",
-            keyword: "Perjanjian bantuan pertahanan daripada Komanwel",
-            fhc: "Selain menetapkan tarikh kemerdekaan pada 31 Ogos 1957, misi rombongan kemerdekaan di Lancaster House, London ini turut memeterai persetujuan keselamatan berkaitan bantuan pertahanan daripada Komanwel dan British untuk menjamin keselamatan Tanah Melayu daripada ancaman luar selepas merdeka.",
-            chain: "Rombongan Kemerdekaan ke London (1956) ➔ Persetujuan Keselamatan ➔ Bantuan Pertahanan daripada Komanwel",
-            tip: "Selain tarikh merdeka, rundingan di London merangkumi bantuan pertahanan daripada Komanwel."
+            subtajuk: "9.1 Rundingan Kemerdekaan di London (1956)",
+            teks: "Rundingan kemerdekaan di London pada tahun 1956 turut melibatkan perbincangan berkaitan bantuan pertahanan daripada Komanwel dan keselamatan negara selepas merdeka.",
+            caknaFakta: "Rundingan London 1956: Bantuan pertahanan daripada Komanwel.",
+            kbat: "Mengapakah aspek pertahanan diberi perhatian utama sebelum sesebuah negara mencapai kemerdekaan?"
           },
           {
-            heading: "9.2 Terma Rujukan Suruhanjaya Reid",
-            keyword: "Mewujudkan kerajaan pusat yang kuat & melindungi kedudukan Raja-raja Melayu",
-            fhc: "Suruhanjaya bebas yang dipengerusikan oleh Lord William Reid ditugaskan merangka perlembagaan Persekutuan Tanah Melayu yang merdeka berpandukan terma rujukan utama: membentuk sebuah kerajaan pusat yang kuat (dengan kuasa autonomi tertentu kepada kerajaan negeri) serta melindungi kedudukan dan hak istimewa Raja-raja Melayu sebagai Raja Berperlembagaan.",
-            chain: "Pembentukan Suruhanjaya Reid ➔ Penggubalan Perlembagaan 1957 ➔ Kerajaan Pusat Kuat & Lindungi Kedudukan Raja",
-            tip: "Hafal dua terma rujukan utama Suruhanjaya Reid: Kerajaan pusat yang kuat + Melindungi kedudukan Raja-raja Melayu."
+            subtajuk: "9.2 Terma Rujukan Suruhanjaya Reid",
+            teks: "Suruhanjaya Reid merangka perlembagaan berdasarkan terma rujukan antaranya mewujudkan kerajaan pusat yang kuat serta melindungi kedudukan dan hak istimewa Raja-raja Melayu.",
+            caknaFakta: "Suruhanjaya Reid: Mewujudkan kerajaan pusat yang kuat dan melindungi kedudukan Raja-raja Melayu.",
+            kbat: "Bagaimanakah keseimbangan kuasa antara kerajaan pusat dan negeri mengukuhkan persekutuan?"
           }
+        ],
+        glosari: [
+          { istilah: "Suruhanjaya Reid", maksud: "Suruhanjaya bebas yang berperanan merangka Perlembagaan Persekutuan Tanah Melayu 1957." },
+          { istilah: "Komanwel", maksud: "Pertubuhan negara-negara merdeka yang kebanyakannya bekas tanah jajahan British." }
         ]
       },
       {
-        id: "t4-b10",
-        form: "T4",
-        bab: "Bab 10",
-        title: "Pemasyhuran Kemerdekaan",
-        theme: "Persediaan Protokol & Rancangan Buku Merah",
-        subtopics: [
+        id: "t4-10", tingkatan: "T4", bab: "Bab 10",
+        tajuk: "Pemasyhuran Kemerdekaan Tanah Melayu",
+        sp: "10.1 Pengertian Kemerdekaan & 10.2 Kesan Kemerdekaan terhadap Negara",
+        perenggan: [
           {
-            heading: "10.1 Persediaan Protokol Menyambut Kemerdekaan",
-            keyword: "Kursus protokol untuk mengiringi tetamu jemputan",
-            fhc: "Menjelang 31 Ogos 1957, kerajaan menubuhkan jawatankuasa persediaan fizikal dan sambutan, termasuk menganjurkan kursus protokol khas untuk melatih pegawai-pegawai kerajaan mengenai tatacara rasmi menyambut, melayan, dan mengiringi tetamu jemputan serta pembesar luar negara agar upacara pemasyhuran berjalan penuh tertib.",
-            chain: "Persediaan Sambutan 31 Ogos 1957 ➔ Penganjuran Kursus Protokol ➔ Melatih Pegawai Mengiringi Tetamu Jemputan",
-            tip: "Tujuan khusus kursus protokol menjelang kemerdekaan ialah melatih pegawai mengiringi tetamu jemputan."
+            subtajuk: "10.1 Persediaan Menyambut Kemerdekaan (Kursus Protokol)",
+            teks: "Kerajaan menganjurkan kursus protokol bagi melatih pegawai kerajaan tentang tatacara rasmi menyambut dan mengiringi tetamu jemputan serta pembesar luar negara.",
+            caknaFakta: "Kursus Protokol: Melatih pegawai mengiringi tetamu jemputan.",
+            kbat: "Mengapakah tatacara protokol penting dalam majlis rasmi bertaraf antarabangsa?"
           },
           {
-            heading: "10.2 Pembangunan Luar Bandar Pascamerdeka",
-            keyword: "Melancarkan Rancangan Buku Merah",
-            fhc: "Bagi merapatkan jurang pembangunan bandar dan luar bandar selepas merdeka, Kementerian Pembangunan Negara dan Luar Bandar (diterajui Tun Abdul Razak) melancarkan Rancangan Buku Merah pada tahun 1961. Buku ini merekodkan peta dan kemajuan projek kemudahan asas (jalan raya, bekalan air, elektrik) di setiap daerah untuk dipantau pelaksanaannya secara berterusan.",
-            chain: "Jurang Pembangunan Luar Bandar ➔ Melancarkan Rancangan Buku Merah ➔ Pemantauan Projek Kemudahan Asas",
-            tip: "Rancangan Buku Merah adalah instrumen pemantauan pembangunan luar bandar selepas merdeka."
+            subtajuk: "10.2 Pembangunan Luar Bandar Selepas Merdeka",
+            teks: "Kerajaan melancarkan Rancangan Buku Merah bagi memantau pelaksanaan projek pembangunan luar bandar dan kemudahan asas supaya berjalan lancar.",
+            caknaFakta: "Pembangunan Luar Bandar: Melancarkan Rancangan Buku Merah.",
+            kbat: "Bagaimanakah pembangunan luar bandar menyumbang kepada kesejahteraan rakyat secara menyeluruh?"
           }
+        ],
+        glosari: [
+          { istilah: "Protokol", maksud: "Peraturan dan tatacara rasmi yang diamalkan dalam istiadat atau urusan diplomatik." },
+          { istilah: "Rancangan Buku Merah", maksud: "Pelan pemantauan projek pembangunan luar bandar dan kemudahan asas selepas merdeka." }
         ]
       },
       {
-        id: "t5-b1",
-        form: "T5",
-        bab: "Bab 1",
-        title: "Kedaulatan Negara",
-        theme: "Kedaulatan Tradisional & Pemodenan Pertahanan",
-        subtopics: [
+        id: "t5-1", tingkatan: "T5", bab: "Bab 1",
+        tajuk: "Kedaulatan Negara",
+        sp: "1.1 Konsep Kedaulatan & 1.2 Kepentingan Mempertahankan Kedaulatan",
+        perenggan: [
           {
-            heading: "1.1 Konsep Kedaulatan Tradisional",
-            keyword: "Berpusat kepada kekuasaan raja",
-            fhc: "Kedaulatan tradisional merujuk kepada sistem pemerintahan berkuasa mutlak sejak zaman Kesultanan Melayu Melaka yang berpusat sepenuhnya kepada kekuasaan raja atau sultan sebagai pemerintah tertinggi, sumber undang-undang, dan pelindung rakyat jelata.",
-            chain: "Tamadun Awal & Kesultanan Melayu ➔ Konsep Kedaulatan Tradisional ➔ Berpusat kepada Kekuasaan Raja",
-            tip: "Kedaulatan tradisional = Kekuasaan raja. Kedaulatan moden = Hak rakyat dan kerajaan berperlembagaan."
+            subtajuk: "1.1 Kedaulatan Tradisional",
+            teks: "Kedaulatan tradisional merujuk kepada pemerintahan berkuasa mutlak yang berpusat kepada kekuasaan raja sebagai pemerintah tertinggi negara.",
+            caknaFakta: "Kedaulatan Tradisional: Berpusat kepada kekuasaan raja.",
+            kbat: "Bagaimanakah kedaulatan negara dapat dipertahankan pada era globalisasi?"
           },
           {
-            heading: "1.2 Langkah Mempertahankan Kedaulatan Negara",
-            keyword: "Memodenkan aset ketenteraan negara",
-            fhc: "Dari aspek keselamatan dan pertahanan, kerajaan memperkukuh kedaulatan negara dengan memodenkan aset ketenteraan serta kelengkapan Angkatan Tentera Malaysia (ATM) meliputi tentera darat, laut, dan udara bagi menghadapi sebarang bentuk pencerobohan atau ancaman luar.",
-            chain: "Cabaran Keselamatan Serantau ➔ Memodenkan Aset Ketenteraan ➔ Kedaulatan & Sempadan Negara Terpelihara",
-            tip: "Dalam konteks pertahanan negara, kata kunci utama ialah memodenkan aset ketenteraan."
+            subtajuk: "1.2 Mempertahankan Kedaulatan Melalui Pertahanan",
+            teks: "Aspek pertahanan negara diperkukuh dengan memodenkan aset ketenteraan dan kelengkapan angkatan tentera bagi menjamin keselamatan kedaulatan negara.",
+            caknaFakta: "Pertahanan Negara: Memodenkan aset ketenteraan.",
+            kbat: "Mengapakah kesiapsiagaan pertahanan penting untuk mengelakkan campur tangan kuasa luar?"
           }
+        ],
+        glosari: [
+          { istilah: "Kedaulatan", maksud: "Kuasa tertinggi dan kewibawaan sesebuah negara bebas serta merdeka." },
+          { istilah: "Aset Ketenteraan", maksud: "Peralatan, teknologi, dan kelengkapan pertahanan angkatan tentera sesebuah negara." }
         ]
       },
       {
-        id: "t5-b2",
-        form: "T5",
-        bab: "Bab 2",
-        title: "Perlembagaan Persekutuan",
-        theme: "Charter of Justice & Pindaan Perlembagaan 1965",
-        subtopics: [
+        id: "t5-2", tingkatan: "T5", bab: "Bab 2",
+        tajuk: "Perlembagaan Persekutuan",
+        sp: "2.1 Latar Belakang Sejarah Perlembagaan & 2.2 Pindaan Perlembagaan Persekutuan",
+        perenggan: [
           {
-            heading: "2.1 Asas Perundangan British (Charter of Justice)",
-            keyword: "Mengukuhkan penguasaan pentadbiran British",
-            fhc: "British memperkenalkan Charter of Justice (Piagam Keadilan) di Negeri-negeri Selat (1807, 1826, 1855) untuk menubuhkan mahkamah keadilan dan menyelaraskan sistem perundangan Inggeris bagi mengukuhkan penguasaan pentadbiran serta melindungi kepentingan perdagangan mereka di Pulau Pinang, Singapura, dan Melaka.",
-            chain: "Pelusan Kuasa di Negeri-negeri Selat ➔ Pengenalan Charter of Justice ➔ Mengukuhkan Penguasaan British",
-            tip: "Matlamat utama British memperkenalkan Charter of Justice ialah untuk mengukuhkan penguasaan pentadbiran mereka."
+            subtajuk: "2.1 Asas Perundangan British (Charter of Justice)",
+            teks: "Charter of Justice diperkenalkan di Negeri-negeri Selat untuk menyelaraskan sistem keadilan serta mengukuhkan penguasaan pentadbiran British.",
+            caknaFakta: "Charter of Justice: Mengukuhkan penguasaan pentadbiran British.",
+            kbat: "Bagaimanakah perundangan digunakan untuk mengukuhkan kuasa sesebuah pentadbiran?"
           },
           {
-            heading: "2.2 Pindaan Perlembagaan 1965",
-            keyword: "Susulan peristiwa pemisahan Singapura",
-            fhc: "Pindaan Perlembagaan 1965 dilaksanakan pada bulan Ogos 1965 berikutan peristiwa pemisahan Singapura daripada Persekutuan Malaysia. Semua peruntukan berkaitan Singapura dalam bidang imigresen, kewangan, dan perwakilan parlimen dimansuhkan bagi memelihara keharmonian dan kestabilan persekutuan.",
-            chain: "Ketegangan Politik Kuala Lumpur–Singapura ➔ Pemisahan Singapura (Ogos 1965) ➔ Pindaan Perlembagaan 1965",
-            tip: "Ingat tahun 1965: Pindaan Perlembagaan 1965 berlaku terus disebabkan pemisahan Singapura."
+            subtajuk: "2.2 Pindaan Perlembagaan 1965",
+            teks: "Pindaan Perlembagaan Persekutuan pada tahun 1965 dilaksanakan berikutan peristiwa pemisahan Singapura daripada Persekutuan Malaysia.",
+            caknaFakta: "Pindaan Perlembagaan 1965: Susulan pemisahan Singapura.",
+            kbat: "Mengapakah perlembagaan perlu dipinda apabila berlaku perubahan struktur pentadbiran negara?"
           }
+        ],
+        glosari: [
+          { istilah: "Charter of Justice", maksud: "Piagam keadilan yang diperkenalkan British di Negeri-negeri Selat bagi sistem kehakiman." },
+          { istilah: "Pindaan Perlembagaan", maksud: "Proses mengubah atau menambah peruntukan tertentu dalam perlembagaan mengikut keperluan." }
         ]
       },
       {
-        id: "t5-b3",
-        form: "T5",
-        bab: "Bab 3",
-        title: "Raja Berperlembagaan & Demokrasi",
-        theme: "Undang-Undang Tubuh Negeri & Majlis Raja-Raja",
-        subtopics: [
+        id: "t5-3", tingkatan: "T5", bab: "Bab 3",
+        tajuk: "Raja Berperlembagaan dan Demokrasi Berparlimen",
+        sp: "3.1 Sejarah dan Kedudukan Institusi Majlis Raja-Raja & 3.2 Yang di-Pertuan Agong dan Raja",
+        perenggan: [
           {
-            heading: "3.1 Undang-Undang Tubuh Kerajaan Negeri",
-            keyword: "Memaktubkan prinsip pemerintahan Raja Berperlembagaan",
-            fhc: "Undang-Undang Tubuh Kerajaan Johor (1895) dan Undang-Undang Bagi Diri Kerajaan Terengganu (1911) digubal oleh pemerintah tempatan untuk memaktubkan prinsip pemerintahan Raja Berperlembagaan, menetapkan syarat pewarisan takhta, serta menyekat peluasan kuasa campur tangan British.",
-            chain: "Ancaman Peluasan Kuasa British ➔ Penggubalan Undang-Undang Tubuh Negeri ➔ Prinsip Pemerintahan Raja Berperlembagaan",
-            tip: "Kedua-dua undang-undang bertulis di Johor dan Terengganu ini membuktikan amalan pemerintahan Raja Berperlembagaan."
+            subtajuk: "3.1 Undang-Undang Tubuh Kerajaan Negeri",
+            teks: "Undang-Undang Tubuh Kerajaan Johor dan Terengganu memaktubkan prinsip pemerintahan Raja Berperlembagaan serta tanggungjawab pemerintahan.",
+            caknaFakta: "Undang-Undang Tubuh Negeri: Memaktubkan pemerintahan Raja Berperlembagaan.",
+            kbat: "Apakah keistimewaan sistem Raja Berperlembagaan dalam mengekalkan kestabilan politik?"
           },
           {
-            heading: "3.2 Peranan Majlis Raja-Raja dalam Perlembagaan",
-            keyword: "Menganggotai Lembaga Pengampunan & pertimbangan perubahan sempadan negeri",
-            fhc: "Mengikut Perlembagaan Persekutuan, Majlis Raja-Raja mempunyai bidang kuasa penting termasuk menganggotai Lembaga Pengampunan (menimbangkan rayuan pengampunan pesalah di peringkat persekutuan dan negeri) serta memberi persetujuan atau pertimbangan berkaitan sebarang perubahan sempadan negeri.",
-            chain: "Peruntukan Perlembagaan Persekutuan ➔ Bidang Kuasa Majlis Raja-Raja ➔ Lembaga Pengampunan & Sempadan Negeri",
-            tip: "Soalan Kertas 1 sering menguji bidang kuasa Majlis Raja-Raja: pilih Lembaga Pengampunan dan perubahan sempadan negeri."
+            subtajuk: "3.2 Bidang Kuasa Majlis Raja-Raja",
+            teks: "Mengikut Perlembagaan Persekutuan, Majlis Raja-Raja berperanan menganggotai Lembaga Pengampunan dan memberi pertimbangan berkaitan perubahan sempadan negeri.",
+            caknaFakta: "Majlis Raja-Raja: Menganggotai Lembaga Pengampunan & perubahan sempadan negeri.",
+            kbat: "Bagaimanakah peranan semak dan imbang memperkukuh sistem demokrasi negara?"
           }
+        ],
+        glosari: [
+          { istilah: "Raja Berperlembagaan", maksud: "Sistem pemerintahan beraja yang tertakluk kepada peruntukan Perlembagaan Persekutuan atau negeri." },
+          { istilah: "Lembaga Pengampunan", maksud: "Badan yang menimbangkan rayuan pengampunan atau pengurangan hukuman pesalah." }
         ]
       },
       {
-        id: "t5-b4",
-        form: "T5",
-        bab: "Bab 4",
-        title: "Sistem Persekutuan",
-        theme: "Konfederasi Negeri Sembilan & Khazanah Alam",
-        subtopics: [
+        id: "t5-4", tingkatan: "T5", bab: "Bab 4",
+        tajuk: "Sistem Persekutuan",
+        sp: "4.1 Latar Belakang Sistem Persekutuan & 4.2 Kuasa Kerajaan Persekutuan dan Kerajaan Negeri",
+        perenggan: [
           {
-            heading: "4.1 Konfederasi Negeri Sembilan 1895",
-            keyword: "Pengenalan jawatan Yamtuan Besar",
-            fhc: "Perjanjian Konfederasi Negeri Sembilan 1895 menyatukan daerah-daerah (luak) di Negeri Sembilan di bawah satu pentadbiran berpusat melalui pengenalan jawatan Yamtuan Besar (Yang di-Pertuan Besar) sebagai ketua negeri bersama Undang Yang Empat (Sungai Ujong, Jelebu, Johol, dan Rembau).",
-            chain: "Penyatuan Luak-luak Negeri Sembilan ➔ Perjanjian Konfederasi 1895 ➔ Pengenalan Jawatan Yamtuan Besar",
-            tip: "Ciri utama Konfederasi Negeri Sembilan 1895 ialah pengenalan jawatan Yamtuan Besar."
+            subtajuk: "4.1 Konfederasi Negeri Sembilan 1895",
+            teks: "Konfederasi Negeri Sembilan 1895 menyatukan daerah-daerah melalui pengenalan jawatan Yamtuan Besar bersama Undang.",
+            caknaFakta: "Konfederasi Negeri Sembilan 1895: Pengenalan jawatan Yamtuan Besar.",
+            kbat: "Bagaimanakah penyatuan wilayah dapat memperkukuh pentadbiran sesebuah negeri?"
           },
           {
-            heading: "4.2 Kerjasama Kerajaan Persekutuan dan Kerajaan Negeri",
-            keyword: "Menyelaras pentadbiran taman laut & perlindungan hidupan liar",
-            fhc: "Dalam bidang pemuliharaan khazanah alam dan biodiversiti negara, Kerajaan Persekutuan dan Kerajaan Negeri bekerjasama rapat untuk menyelaras pentadbiran taman laut di kawasan pulau/perairan serta menguatkuasakan akta berkaitan perlindungan hidupan liar dan pengurusan taman negara.",
-            chain: "Pemuliharaan Biodiversiti Negara ➔ Kerjasama Persekutuan & Negeri ➔ Pentadbiran Taman Laut & Hidupan Liar",
-            tip: "Bentuk kerjasama pemuliharaan alam sekitar: menyelaras taman laut dan melaksanakan akta hidupan liar."
+            subtajuk: "4.2 Kerjasama Pemuliharaan Khazanah Alam",
+            teks: "Kerajaan Persekutuan dan Kerajaan Negeri bekerjasama menyelaras pentadbiran taman laut dan melaksanakan akta berkaitan perlindungan hidupan liar.",
+            caknaFakta: "Kerjasama Persekutuan & Negeri: Menyelaras taman laut dan perlindungan hidupan liar.",
+            kbat: "Mengapakah kerjasama dua peringkat kerajaan penting dalam melestarikan alam sekitar?"
           }
+        ],
+        glosari: [
+          { istilah: "Konfederasi", maksud: "Gabungan beberapa wilayah atau daerah di bawah satu struktur pemerintahan." },
+          { istilah: "Taman Laut", maksud: "Kawasan perairan yang dilindungi bagi memulihara ekosistem dan hidupan marin." }
         ]
       },
       {
-        id: "t5-b5",
-        form: "T5",
-        bab: "Bab 5",
-        title: "Pembentukan Malaysia",
-        theme: "Idea Sir Geofroy Tory & Peranan JSKM",
-        subtopics: [
+        id: "t5-5", tingkatan: "T5", bab: "Bab 5",
+        tajuk: "Pembentukan Malaysia",
+        sp: "5.1 Idea Pembentukan Malaysia & 5.2 Reaksi dan Langkah Pembentukan Malaysia",
+        perenggan: [
           {
-            heading: "5.1 Cadangan Awal Pembentukan Malaysia (Sir Geofroy Tory)",
-            keyword: "Mengimbangi komposisi penduduk antara kaum",
-            fhc: "Pesuruhjaya Tinggi British di Tanah Melayu, Sir Geofroy Tory (1960), mencadangkan penggabungan Tanah Melayu dan Singapura (bersama wilayah Borneo) sebagai langkah strategik untuk mengimbangi komposisi penduduk antara kaum serta membendung pengaruh fahaman komunis di Singapura.",
-            chain: "Kebimbangan Pengaruh Komunis & Ketidakseimbangan Demografi ➔ Cadangan Sir Geofroy Tory ➔ Mengimbangi Komposisi Penduduk",
-            tip: "Fokus cadangan Sir Geofroy Tory dalam soalan ramalan ialah mengimbangi komposisi penduduk."
+            subtajuk: "5.1 Cadangan Sir Geofroy Tory",
+            teks: "Sir Geofroy Tory mencadangkan penggabungan Tanah Melayu dan Singapura bagi mengimbangi komposisi penduduk antara kaum.",
+            caknaFakta: "Sir Geofroy Tory: Mengimbangi komposisi penduduk.",
+            kbat: "Mengapakah keseimbangan komposisi penduduk penting dalam pembentukan sesebuah persekutuan?"
           },
           {
-            heading: "5.2 Peranan Jawatankuasa Setia Kawan Malaysia (JSKM)",
-            keyword: "Mengukuhkan perpaduan pelbagai kaum di wilayah terlibat",
-            fhc: "JSKM ditubuhkan pada Julai 1961 untuk mengadakan rundingan, sesi penerangan, dan dialog bagi meredakan keraguan penduduk di Sarawak dan Sabah serta mengukuhkan perpaduan pelbagai kaum ke arah pembentukan Persekutuan Malaysia.",
-            chain: "Reaksi Awal & Keraguan di Borneo ➔ Penubuhan JSKM (1961) ➔ Mengukuhkan Perpaduan Pelbagai Kaum",
-            tip: "Fungsi utama JSKM ialah menyebarkan maklumat dan mengukuhkan perpaduan pelbagai kaum."
+            subtajuk: "5.2 Peranan Jawatankuasa Setia Kawan Malaysia (JSKM)",
+            teks: "JSKM berperanan mengadakan rundingan dan penerangan bagi mengukuhkan perpaduan pelbagai kaum di wilayah yang terlibat dalam pembentukan Malaysia.",
+            caknaFakta: "JSKM: Mengukuhkan perpaduan pelbagai kaum.",
+            kbat: "Bagaimanakah dialog dan penerangan berterusan dapat mengurangkan salah faham antara wilayah?"
           }
+        ],
+        glosari: [
+          { istilah: "JSKM", maksud: "Jawatankuasa Setia Kawan Malaysia yang memupuk kefahaman dan perpaduan pembentukan Malaysia." },
+          { istilah: "Komposisi Penduduk", maksud: "Taburan dan nisbah penduduk mengikut kaum atau latar belakang di sesuatu kawasan." }
         ]
       },
       {
-        id: "t5-b6",
-        form: "T5",
-        bab: "Bab 6",
-        title: "Cabaran Selepas Pembentukan Malaysia",
-        theme: "Rusuhan Singapura 1964 & Komunis Sarawak",
-        subtopics: [
+        id: "t5-6", tingkatan: "T5", bab: "Bab 6",
+        tajuk: "Cabaran Selepas Pembentukan Malaysia",
+        sp: "6.1 Cabaran Dalaman & 6.2 Menangani Ancaman Komunis",
+        perenggan: [
           {
-            heading: "6.1 Punca Rusuhan Kaum di Singapura (21 Julai 1964)",
-            keyword: "Kempen yang menuntut hak sama rata (Malaysian Malaysia)",
-            fhc: "Ketegangan politik antara kerajaan Persekutuan dengan kerajaan negeri Singapura memuncak akibat kempen Malaysian Malaysia yang menuntut hak sama rata tanpa mengira kedudukan istimewa bumiputera, sehingga menggugat keharmonian dan mencetuskan rusuhan kaum pada 21 Julai 1964.",
-            chain: "Kempen Malaysian Malaysia ➔ Tuntutan Hak Sama Rata ➔ Ketegangan & Rusuhan Kaum Singapura 1964",
-            tip: "Punca tercetusnya rusuhan Singapura 1964 ialah kempen yang menuntut hak sama rata."
+            subtajuk: "6.1 Rusuhan Kaum di Singapura (1964)",
+            teks: "Rusuhan kaum di Singapura pada 21 Julai 1964 tercetus akibat ketegangan daripada kempen yang menuntut hak sama rata sehingga menjejaskan keharmonian.",
+            caknaFakta: "Rusuhan Singapura 1964: Kempen menuntut hak sama rata.",
+            kbat: "Apakah pengajaran penting daripada peristiwa rusuhan kaum untuk mengekalkan keamanan?"
           },
           {
-            heading: "6.2 Menamatkan Ancaman Komunis di Sarawak",
-            keyword: "Surat Bong Kee Chok menyatakan hasrat untuk berunding",
-            fhc: "Tekanan operasi ketenteraan (Operasi Hammer) dan strategi perang saraf kerajaan menyebabkan pemimpin komunis Sarawak, Bong Kee Chok, mengutus surat kepada Ketua Menteri Sarawak (Tun Abdul Rahman Ya'kub) pada Oktober 1973 untuk menyatakan hasrat untuk berunding ke arah perdamaian, yang membawa kepada Memorandum Persefahaman Sri Aman (1974).",
-            chain: "Tekanan Ketenteraan & Perang Saraf ➔ Surat Bong Kee Chok (Okt 1973) ➔ Menyatakan Hasrat untuk Berunding",
-            tip: "Kandungan penting surat Bong Kee Chok kepada Tun Abdul Rahman Ya'kub ialah menyatakan hasrat untuk berunding."
+            subtajuk: "6.2 Penamatan Ancaman Komunis di Sarawak",
+            teks: "Bong Kee Chok mengutus surat kepada Ketua Menteri Sarawak pada Oktober 1973 untuk menyatakan hasrat untuk berunding ke arah perdamaian.",
+            caknaFakta: "Komunis Sarawak: Surat Bong Kee Chok menyatakan hasrat untuk berunding.",
+            kbat: "Mengapakah rundingan damai lebih menguntungkan semua pihak berbanding konflik berpanjangan?"
           }
+        ],
+        glosari: [
+          { istilah: "Insurgensi", maksud: "Gerakan pemberontakan bersenjata menentang kerajaan yang sah." },
+          { istilah: "Perundingan Damai", maksud: "Proses dialog dan persefahaman untuk menamatkan konflik secara aman." }
         ]
       },
       {
-        id: "t5-b7",
-        form: "T5",
-        bab: "Bab 7",
-        title: "Membina Kesejahteraan Negara",
-        theme: "Dasar Kebudayaan Kebangsaan & Rukun Negara",
-        subtopics: [
+        id: "t5-7", tingkatan: "T5", bab: "Bab 7",
+        tajuk: "Membina Kesejahteraan Negara",
+        sp: "7.1 Perpaduan dan Integrasi Nasional & 7.2 Dasar Kebudayaan Kebangsaan dan Rukun Negara",
+        perenggan: [
           {
-            heading: "7.1 Pelaksanaan Dasar Kebudayaan Kebangsaan",
-            keyword: "Program Citrawarna & pengiktirafan tokoh seni dan budaya",
-            fhc: "Dasar Kebudayaan Kebangsaan dijelmakan dalam masyarakat melalui penganjuran program kebudayaan berskala besar seperti Citrawarna Malaysia yang mempamerkan kepelbagaian budaya kaum, serta pemberian pengiktirafan (seperti Anugerah Seni Negara) kepada tokoh seni dan budaya tanah air.",
-            chain: "Penggubalan Dasar Kebudayaan Kebangsaan ➔ Penganjuran Citrawarna & Iktiraf Tokoh Seni ➔ Perpaduan Budaya Nasional",
-            tip: "Dua bukti pelaksanaan Dasar Kebudayaan Kebangsaan: Program Citrawarna dan pengiktirafan tokoh seni dan budaya."
+            subtajuk: "7.1 Dasar Kebudayaan Kebangsaan",
+            teks: "Dasar Kebudayaan Kebangsaan dijelmakan melalui penganjuran program seperti Citrawarna serta pemberian pengiktirafan kepada tokoh seni dan budaya.",
+            caknaFakta: "Dasar Kebudayaan Kebangsaan: Program Citrawarna dan tokoh seni dan budaya.",
+            kbat: "Bagaimanakah warisan seni dan budaya memperkaya identiti nasional Malaysia?"
           },
           {
-            heading: "7.2 Penghayatan Prinsip Kelima Rukun Negara (Kesopanan dan Kesusilaan)",
-            keyword: "Menghayati nilai murni dan budi bahasa",
-            fhc: "Prinsip kelima Rukun Negara, iaitu Kesopanan dan Kesusilaan, diterapkan dalam masyarakat dengan menghayati nilai murni, mengamalkan adab tertib, tutur kata sopan, serta saling menghormati sensitiviti kaum lain demi menjamin keharmonian negara.",
-            chain: "Prinsip Kesopanan dan Kesusilaan ➔ Menghayati Nilai Murni & Budi Bahasa ➔ Masyarakat Harmoni & Saling Menghormati",
-            tip: "Kesopanan dan Kesusilaan berkait langsung dengan amalan menghayati nilai murni."
+            subtajuk: "7.2 Penghayatan Prinsip Kelima Rukun Negara",
+            teks: "Prinsip Kesopanan dan Kesusilaan diterapkan melalui amalan budi bahasa, adab tertib, serta menghayati nilai murni dalam kehidupan bermasyarakat.",
+            caknaFakta: "Kesopanan dan Kesusilaan: Menghayati nilai murni.",
+            kbat: "Mengapakah nilai kesopanan penting dalam komunikasi masyarakat berbilang kaum?"
           }
+        ],
+        glosari: [
+          { istilah: "Integrasi Nasional", maksud: "Proses menyatupadukan pelbagai kelompok masyarakat dan wilayah untuk membentuk identiti bersama." },
+          { istilah: "Citrawarna", maksud: "Acara kebudayaan yang menampilkan kepelbagaian seni, warisan, dan budaya masyarakat." }
         ]
       },
       {
-        id: "t5-b8",
-        form: "T5",
-        bab: "Bab 8",
-        title: "Membina Kemakmuran Negara",
-        theme: "Dasar Pembangunan Nasional & Taman Teknologi",
-        subtopics: [
+        id: "t5-8", tingkatan: "T5", bab: "Bab 8",
+        tajuk: "Membina Kemakmuran Negara",
+        sp: "8.1 Pembentukan Dasar Ekonomi Baru & 8.2 Dasar Pembangunan Nasional dan Industri Teknologi",
+        perenggan: [
           {
-            heading: "8.1 Strategi Dasar Pembangunan Nasional (DPN)",
-            keyword: "Meningkatkan pengurusan sektor moden bumiputera",
-            fhc: "Di bawah Dasar Pembangunan Nasional (1991–2000), penyusunan semula modal saham dan penglibatan aktif bumiputera dalam sektor korporat bertujuan meningkatkan pengurusan sektor moden serta daya saing usahawan bumiputera ke arah mencapai status negara maju.",
-            chain: "Pelaksanaan DPN (1991–2000) ➔ Penyertaan Sektor Korporat ➔ Meningkatkan Pengurusan Sektor Moden",
-            tip: "Matlamat penyusunan modal saham dalam DPN adalah untuk meningkatkan pengurusan sektor moden bumiputera."
+            subtajuk: "8.1 Dasar Pembangunan Nasional (DPN)",
+            teks: "Penyusunan semula modal saham dan penyertaan bumiputera di bawah DPN bertujuan meningkatkan pengurusan sektor moden serta daya saing.",
+            caknaFakta: "DPN: Meningkatkan pengurusan sektor moden.",
+            kbat: "Bagaimanakah penguasaan kemahiran moden memperkukuh daya saing ekonomi negara?"
           },
           {
-            heading: "8.2 Peranan Taman Teknologi Perindustrian",
-            keyword: "Pusat utama menjalankan penyelidikan (R&D)",
-            fhc: "Taman Teknologi Perindustrian (seperti Technology Park Malaysia dan Kulim Hi-Tech Park) dibangunkan sebagai pusat utama menjalankan penyelidikan dan pembangunan (R&D), inovasi, serta pemindahan teknologi tinggi dalam sektor perindustrian negara.",
-            chain: "Pembangunan Taman Teknologi Perindustrian ➔ Hab Menjalankan Penyelidikan (R&D) ➔ Peningkatan Inovasi Industri",
-            tip: "Fungsi utama Taman Teknologi Perindustrian ialah menjalankan penyelidikan (R&D)."
+            subtajuk: "8.2 Peranan Taman Teknologi Perindustrian",
+            teks: "Taman Teknologi Perindustrian berfungsi sebagai pusat utama menjalankan penyelidikan (R&D), inovasi, serta pembangunan teknologi tinggi.",
+            caknaFakta: "Taman Teknologi Perindustrian: Menjalankan penyelidikan (R&D).",
+            kbat: "Mengapakah penyelidikan dan pembangunan (R&D) penting dalam ekonomi berasaskan pengetahuan?"
           }
+        ],
+        glosari: [
+          { istilah: "DPN", maksud: "Dasar Pembangunan Nasional yang meneruskan usaha pembangunan ekonomi seimbang dan mampan." },
+          { istilah: "R&D", maksud: "Penyelidikan dan pembangunan bagi menghasilkan inovasi, produk, dan teknologi baharu." }
         ]
       },
       {
-        id: "t5-b9",
-        form: "T5",
-        bab: "Bab 9",
-        title: "Dasar Luar Malaysia",
-        theme: "Dasar Berkecuali Era Tun Razak & NAM",
-        subtopics: [
+        id: "t5-9", tingkatan: "T5", bab: "Bab 9",
+        tajuk: "Dasar Luar Malaysia",
+        sp: "9.1 Asas Penggubalan Dasar Luar & 9.2 Malaysia dalam Pertubuhan Antarabangsa",
+        perenggan: [
           {
-            heading: "9.1 Faktor Perubahan Dasar Luar (Era Tun Abdul Razak)",
-            keyword: "Didorong oleh kepentingan nasional",
-            fhc: "Pada tahun 1970-an, Malaysia beralih daripada dasar probarat kepada dasar berkecuali dan berbaik-baik dengan semua negara tanpa mengira ideologi. Perubahan strategik ini didorong sepenuhnya oleh kepentingan nasional, iaitu menjamin keselamatan negara, kestabilan serantau, dan pertumbuhan ekonomi.",
-            chain: "Perubahan Politik Serantau 1970-an ➔ Dasar Luar Berkecuali ➔ Didorong oleh Kepentingan Nasional",
-            tip: "Faktor teras yang mencorakkan perubahan dasar luar Malaysia ialah kepentingan nasional."
+            subtajuk: "9.1 Faktor Perubahan Dasar Luar",
+            teks: "Perubahan dasar luar Malaysia ke arah berkecuali didorong oleh kepentingan nasional seperti menjamin keselamatan, kestabilan serantau, dan kemajuan ekonomi.",
+            caknaFakta: "Perubahan Dasar Luar: Kepentingan nasional.",
+            kbat: "Mengapakah dasar berkecuali sesuai diamalkan oleh negara membangun seperti Malaysia?"
           },
           {
-            heading: "9.2 Komitmen dalam Pergerakan Negara-Negara Berkecuali (NAM)",
-            keyword: "Perisytiharan Lusaka untuk menghalang campur tangan kuasa asing",
-            fhc: "Malaysia menyokong teguh Perisytiharan Lusaka (1970) yang menggariskan prinsip utama NAM untuk menghalang campur tangan kuasa asing (kuasa-kuasa besar dunia) dalam hal ehwal dalaman negara-negara membangun yang berdaulat serta menolak dasar aparteid.",
-            chain: "Penyertaan Malaysia dalam NAM ➔ Sokongan Perisytiharan Lusaka 1970 ➔ Menghalang Campur Tangan Kuasa Asing",
-            tip: "Inti pati Perisytiharan Lusaka (NAM) yang sering diuji ialah menghalang campur tangan kuasa asing."
+            subtajuk: "9.2 Perisytiharan Lusaka (NAM)",
+            teks: "Perisytiharan Lusaka selari dengan prinsip Pergerakan Negara-Negara Berkecuali (NAM) yang menolak serta menghalang campur tangan kuasa asing.",
+            caknaFakta: "Perisytiharan Lusaka: Menghalang campur tangan kuasa asing.",
+            kbat: "Bagaimanakah kerjasama negara berkecuali membantu memelihara keamanan sejagat?"
           }
+        ],
+        glosari: [
+          { istilah: "Kepentingan Nasional", maksud: "Keutamaan utama negara berkaitan keselamatan, kedaulatan, kestabilan, dan kemakmuran." },
+          { istilah: "NAM", maksud: "Pergerakan Negara-Negara Berkecuali yang tidak memihak kepada mana-mana blok kuasa besar." }
         ]
       },
       {
-        id: "t5-b10",
-        form: "T5",
-        bab: "Bab 10",
-        title: "Kecemerlangan Malaysia di Persada Dunia",
-        theme: "Krisis Kewangan 1997–1998 & Agenda 21",
-        subtopics: [
+        id: "t5-10", tingkatan: "T5", bab: "Bab 10",
+        tajuk: "Kecemerlangan Malaysia di Persada Dunia",
+        sp: "10.1 Malaysia dalam Isu Ekonomi Antarabangsa & 10.2 Cabaran dan Isu Global",
+        perenggan: [
           {
-            heading: "10.1 Punca Krisis Kewangan Asia 1997–1998",
-            keyword: "Serangan spekulasi mata wang",
-            fhc: "Kemelesetan ekonomi yang melanda Malaysia dan rantau Asia Tenggara pada tahun 1997–1998 berpunca daripada serangan spekulasi mata wang yang menjatuhkan nilai Ringgit Malaysia secara mendadak. Malaysia berjaya memulihkan ekonomi melalui langkah berani menambat nilai ringgit (RM3.80 = USD1) dan kawalan modal terpilih.",
-            chain: "Serangan Spekulasi Mata Wang ➔ Kejatuhan Nilai Ringgit (1997–1998) ➔ Tambatan Ringgit & Pemulihan Ekonomi",
-            tip: "Punca utama Krisis Kewangan Asia 1997–1998 ialah serangan spekulasi mata wang."
+            subtajuk: "10.1 Krisis Kewangan Asia 1997–1998",
+            teks: "Kemelesetan ekonomi 1997–1998 berpunca daripada serangan spekulasi mata wang yang menjatuhkan nilai ringgit dan menjejaskan ekonomi serantau.",
+            caknaFakta: "Krisis Kewangan 1997–1998: Spekulasi mata wang.",
+            kbat: "Bagaimanakah ketahanan ekonomi domestik membantu negara menghadapi krisis kewangan global?"
           },
           {
-            heading: "10.2 Komitmen Alam Sekitar: Agenda 21 (Sidang Kemuncak Bumi Rio 1992)",
-            keyword: "Memulihkan kemerosotan ekosistem dan alam sekitar & isu kemiskinan dan pergerakan penduduk",
-            fhc: "Agenda 21 ialah pelan tindakan global ke arah pembangunan mampan pada abad ke-21 yang memberi tumpuan utama untuk memulihkan kemerosotan ekosistem dan alam sekitar, di samping menangani isu kemanusiaan sejagat seperti membasmi kemiskinan dan menguruskan pergerakan penduduk.",
-            chain: "Sidang Kemuncak Bumi Rio 1992 ➔ Pelaksanaan Agenda 21 ➔ Memulihkan Ekosistem & Isu Kemiskinan/Penduduk",
-            tip: "Agenda 21 merangkumi dua dimensi: pemulihan ekosistem/alam sekitar DAN isu kemiskinan/pergerakan penduduk."
+            subtajuk: "10.2 Agenda 21 (Sidang Kemuncak Bumi Rio 1992)",
+            teks: "Agenda 21 menumpukan usaha memulihkan kemerosotan ekosistem dan alam sekitar di samping menangani isu kemiskinan dan pergerakan penduduk.",
+            caknaFakta: "Agenda 21: Memulihkan kemerosotan ekosistem dan alam sekitar serta isu kemiskinan/penduduk.",
+            kbat: "Mengapakah pembangunan mampan perlu menyeimbangkan pertumbuhan ekonomi dan kelestarian alam?"
           }
+        ],
+        glosari: [
+          { istilah: "Spekulasi Mata Wang", maksud: "Aktiviti jual beli mata wang secara besar-besaran bagi mengaut untung yang boleh menggugat nilai mata wang." },
+          { istilah: "Agenda 21", maksud: "Pelan tindakan global untuk pembangunan mampan, pemulihan alam sekitar, dan kesejahteraan sosial." }
         ]
       }
     ];
 
-    // =========================================================================
-    // PANGKALAN DATA KUIZ KERTAS 1 (BERDASARKAN 40 SOALAN RAMALAN SPM 2026)
-    // =========================================================================
-    const quizBank = [
-      { q: "Bagaimanakah Kesultanan Melayu Melaka meluaskan wilayah taklukannya di Alam Melayu?", options: ["Melalui peperangan dan naungan", "Memperkenalkan sistem demokrasi", "Mengadakan pilihan raya tempatan", "Menghapuskan sistem beraja"], ans: 0, exp: "Melaka meluaskan kuasa melalui peperangan, penaklukan, dan naungan/persahabatan (T4 Bab 1)." },
-      { q: "Apakah perkara utama yang ditekankan dalam Fasal 30 Hukum Kanun Melaka?", options: ["Pelantikan pembesar berempat", "Pengharaman amalan riba", "Peraturan adat istiadat diraja", "Hukuman kesalahan penderhakaan"], ans: 1, exp: "Fasal 30 Hukum Kanun Melaka mengatur urus niaga perdagangan termasuk larangan riba dan syarat sah berjual beli (T4 Bab 1)." },
-      { q: "Akhbar Al-Urwah al-Wuthqa memainkan peranan penting dalam gerakan Pan-Islamisme dengan menyeru...", options: ["penyatuan persaudaraan umat Islam", "penubuhan syarikat perdagangan", "penggunaan bahasa Inggeris", "penyerahan kuasa kepada Barat"], ans: 0, exp: "Al-Urwah al-Wuthqa menyeru penyatuan persaudaraan umat Islam (ukhuwah Islamiyah) menentang penjajahan Barat (T4 Bab 2)." },
-      { q: "Apakah sumbangan utama MCKK dan SITC terhadap kebangkitan nasionalisme di negara kita?", options: ["Melahirkan golongan pemimpin", "Mengawal ekonomi bijih timah", "Menghapuskan cukai pertanian", "Membina landasan kereta api"], ans: 0, exp: "MCKK dan SITC menjadi medan melahirkan tokoh intelektual dan golongan pemimpin nasionalis (T4 Bab 2)." },
-      { q: "Deklarasi 14 Perkara Woodrow Wilson selepas Perang Dunia Pertama menggariskan prinsip...", options: ["sempadan negara berasaskan bangsa", "perluasan tanah jajahan baharu", "penguasaan ekonomi dunia", "pembentukan pakatan ketenteraan"], ans: 0, exp: "Deklarasi Woodrow Wilson menekankan hak menentukan nasib sendiri dan sempadan negara berasaskan bangsa (T4 Bab 3)." },
-      { q: "Apakah bentuk kerjasama antara Force 136 dengan pasukan gerila Melayu semasa pendudukan Jepun?", options: ["Aktiviti sabotaj dan penyebaran propaganda", "Membina kilang senjata moden", "Mengutip cukai kepala penduduk", "Menubuhkan parti politik rasmi"], ans: 0, exp: "Force 136 dan gerila Melayu (Askar Melayu Setia/Wataniah) menjalankan aktiviti sabotaj dan penyebaran propaganda (T4 Bab 3)." },
-      { q: "Mengapakah orang Melayu menentang keras pelaksanaan Malayan Union pada tahun 1946?", options: ["Syarat kewarganegaraan dilonggarkan", "Sistem pendidikan percuma dimansuhkan", "Cukai eksport getah dinaikkan", "Ibu negeri dipindahkan ke Singapura"], ans: 0, exp: "Syarat kewarganegaraan jus soli yang dilonggarkan mengancam kedudukan istimewa orang Melayu (T4 Bab 4)." },
-      { q: "Mengapakah Charles Vyner Brooke menyerahkan Sarawak kepada British pada tahun 1946?", options: ["Masalah pewarisan takhta dan kewangan", "Tekanan daripada kerajaan Siam", "Permintaan pedagang dari China", "Penemuan telaga minyak baharu"], ans: 0, exp: "Charles Vyner Brooke menghadapi masalah pewarisan takhta (tiada waris lelaki) dan masalah kewangan memulihkan negeri (T4 Bab 4)." },
-      { q: "Apakah faktor utama British menyokong pembentukan Persekutuan Tanah Melayu 1948?", options: ["Mewujudkan kestabilan politik", "Memberi kemerdekaan serta-merta", "Menghapuskan kuasa Raja Melayu", "Menyatukan semua negeri Borneo"], ans: 0, exp: "British mahu memulihkan keamanan serta mewujudkan kestabilan politik dan ekonomi selepas bantahan Malayan Union (T4 Bab 5)." },
-      { q: "Apakah bidang kuasa Sultan di peringkat negeri di bawah Perjanjian PTM 1948?", options: ["Memperkenankan rang undang-undang", "Melantik Pesuruhjaya Tinggi British", "Mengawal dasar luar negara", "Mengetuai angkatan tentera Komanwel"], ans: 0, exp: "Sultan berkuasa memperkenankan rang undang-undang yang diluluskan oleh Dewan Undangan Negeri (T4 Bab 5)." },
-      { q: "Apakah matlamat Parti Komunis Indonesia (PKI) menyebarkan fahaman komunis ke Tanah Melayu?", options: ["Keinginan membentuk negara bangsa", "Membantu British memajukan ladang", "Menghapuskan sistem barter", "Menggalakkan perdagangan bebas"], ans: 0, exp: "PKI berhasrat membentuk negara bangsa serumpun (gagasan Indonesia Raya) yang bebas daripada Barat (T4 Bab 6)." },
-      { q: "Bagaimanakah Sir Gerald Templer berjaya melemahkan pengaruh komunis semasa Darurat?", options: ["Melaksanakan perang saraf", "Menutup semua sekolah vernakular", "Mengharamkan semua persatuan", "Membawa masuk tentera asing"], ans: 0, exp: "Sir Gerald Templer melaksanakan perang saraf (kawasan hitam/putih, kelonggaran kerakyatan) untuk memenangi hati rakyat (T4 Bab 6)." },
-      { q: "Apakah tujuan penubuhan Jawatankuasa Hubungan Antara Kaum (CLC) pada tahun 1949?", options: ["Mewujudkan hubungan muhibah antara kaum", "Menggubal perlembagaan merdeka", "Menguruskan pilihan raya umum", "Menyekat kemasukan pelabur asing"], ans: 0, exp: "CLC ditubuhkan untuk mewujudkan hubungan muhibah antara kaum serta melatih penduduk tempatan dalam pentadbiran (T4 Bab 7)." },
-      { q: "Bagaimanakah Penyata Razak 1956 berusaha memupuk perpaduan nasional melalui pendidikan?", options: ["Menyeragamkan kandungan kurikulum", "Mewajibkan bahasa Inggeris sahaja", "Menghapuskan sekolah rendah", "Mengasingkan pelajar mengikut negeri"], ans: 0, exp: "Penyata Razak menyeragamkan kandungan kurikulum dan peperiksaan berorientasikan Tanah Melayu (T4 Bab 7)." },
-      { q: "Kemenangan besar Perikatan UMNO-MCA dalam Pilihan Raya Negeri 1954 membuktikan...", options: ["penerimaan kerjasama politik", "kegagalan sistem pilihan raya", "penolakan terhadap kemerdekaan", "penguasaan penuh pegawai British"], ans: 0, exp: "Kemenangan 226/268 kerusi membuktikan penerimaan rakyat terhadap kerjasama politik antara kaum (T4 Bab 8)." },
-      { q: "Selepas Pilihan Raya Umum 1955, pegawai British masih dikekalkan dalam pentadbiran untuk...", options: ["mengurus kewangan", "mengetuai Majlis Raja-Raja", "menggubal undang-undang adat", "menjadi Ketua Menteri"], ans: 0, exp: "Pegawai British dikekalkan memegang jawatan kritikal seperti Setiausaha Kewangan serta pertahanan (T4 Bab 8)." },
-      { q: "Apakah antara persetujuan penting dalam Rundingan Kemerdekaan di London (1956)?", options: ["Bantuan pertahanan daripada Komanwel", "Penyerahan Singapura kepada British", "Penggunaan mata wang Pound Sterling", "Penangguhan pilihan raya selama 10 tahun"], ans: 0, exp: "Rundingan London turut memeterai persetujuan bantuan pertahanan daripada Komanwel dan British selepas merdeka (T4 Bab 9)." },
-      { q: "Antara terma rujukan Suruhanjaya Reid dalam merangka Perlembagaan 1957 ialah...", options: ["mewujudkan kerajaan pusat yang kuat", "menghapuskan sistem beraja", "menjadikan Tanah Melayu negara republik", "menyerahkan kuasa cukai kepada negeri"], ans: 0, exp: "Suruhanjaya Reid ditugaskan mewujudkan kerajaan pusat yang kuat dan melindungi kedudukan Raja-raja Melayu (T4 Bab 9)." },
-      { q: "Mengapakah kerajaan menganjurkan kursus protokol menjelang Pemasyhuran Kemerdekaan 1957?", options: ["Melatih pegawai mengiringi tetamu jemputan", "Mengajar bahasa asing kepada rakyat", "Menguruskan kutipan derma merdeka", "Membina stadium sukan baharu"], ans: 0, exp: "Kursus protokol melatih pegawai kerajaan tentang tatacara rasmi menyambut dan mengiringi tetamu jemputan luar negara (T4 Bab 10)." },
-      { q: "Apakah langkah kerajaan memantau projek pembangunan luar bandar selepas merdeka?", options: ["Melancarkan Rancangan Buku Merah", "Menubuhkan Bank Negara Malaysia", "Memperkenalkan Dasar Pandang ke Timur", "Membina Menara Berkembar Petronas"], ans: 0, exp: "Rancangan Buku Merah dilancarkan (1961) untuk memantau pelaksanaan projek pembangunan luar bandar (T4 Bab 10)." },
-      { q: "Konsep kedaulatan tradisional di negara kita berpusat kepada...", options: ["kekuasaan raja", "pilihan raya umum", "perlembagaan bertulis", "kuasa parlimen"], ans: 0, exp: "Kedaulatan tradisional merujuk kepada pemerintahan berkuasa mutlak yang berpusat kepada kekuasaan raja (T5 Bab 1)." },
-      { q: "Bagaimanakah kerajaan memperkukuh aspek pertahanan bagi mempertahankan kedaulatan negara?", options: ["Memodenkan aset ketenteraan", "Mengurangkan anggota tentera", "Menutup sempadan perdagangan", "Membubarkan pasukan simpanan"], ans: 0, exp: "Pertahanan negara diperkukuh dengan memodenkan aset ketenteraan dan kelengkapan ATM (T5 Bab 1)." },
-      { q: "Mengapakah British memperkenalkan Charter of Justice di Negeri-negeri Selat?", options: ["Mengukuhkan penguasaan pentadbiran", "Memberi kuasa autonomi kepada rakyat", "Menghapuskan undang-undang Inggeris", "Menggalakkan pertanian sara diri"], ans: 0, exp: "Charter of Justice diperkenalkan untuk menyelaraskan undang-undang dan mengukuhkan penguasaan British (T5 Bab 2)." },
-      { q: "Pindaan Perlembagaan Persekutuan 1965 dilaksanakan berikutan peristiwa...", options: ["pemisahan Singapura", "pembentukan Malaysia", "perisytiharan Darurat", "penubuhan Majlis Gerakan Negara"], ans: 0, exp: "Pindaan Perlembagaan 1965 dilakukan susulan pemisahan Singapura daripada Malaysia pada Ogos 1965 (T5 Bab 2)." },
-      { q: "Undang-Undang Tubuh Kerajaan Johor (1895) memaktubkan prinsip...", options: ["pemerintahan Raja Berperlembagaan", "sistem pemerintahan republik", "pentadbiran secara demokrasi mutlak", "penyerahan kuasa kepada Residen"], ans: 0, exp: "Undang-Undang Tubuh Negeri Johor dan Terengganu memaktubkan pemerintahan Raja Berperlembagaan (T5 Bab 3)." },
-      { q: "Mengikut Perlembagaan Persekutuan, Majlis Raja-Raja berperanan...", options: ["menganggotai Lembaga Pengampunan", "melantik Perdana Menteri secara mutlak", "menggubal belanjawan tahunan negara", "mengetuai Mahkamah Persekutuan"], ans: 0, exp: "Majlis Raja-Raja menganggotai Lembaga Pengampunan dan memberi pertimbangan perubahan sempadan negeri (T5 Bab 3)." },
-      { q: "Perjanjian Konfederasi Negeri Sembilan 1895 menyatukan daerah-daerah melalui...", options: ["pengenalan jawatan Yamtuan Besar", "pelantikan Gabenor British", "penghapusan jawatan Undang", "pembentukan Majlis Mesyuarat Negeri"], ans: 0, exp: "Konfederasi Negeri Sembilan 1895 memperkenalkan jawatan Yamtuan Besar sebagai ketua negeri bersama Undang (T5 Bab 4)." },
-      { q: "Bagaimanakah Kerajaan Persekutuan dan Negeri bekerjasama memulihara khazanah alam?", options: ["Menyelaras pentadbiran taman laut", "Membuka hutan simpan untuk pembalakan", "Menyerahkan pulau kepada syarikat asing", "Menghentikan akta hidupan liar"], ans: 0, exp: "Kerajaan Persekutuan dan Negeri bekerjasama menyelaras pentadbiran taman laut dan perlindungan hidupan liar (T5 Bab 4)." },
-      { q: "Sir Geofroy Tory mencadangkan penggabungan Tanah Melayu dan Singapura bertujuan...", options: ["mengimbangi komposisi penduduk", "menguasai pelabuhan di Indonesia", "menghapuskan sistem beraja", "mengurangkan perbelanjaan pertahanan"], ans: 0, exp: "Sir Geofroy Tory mencadangkan penggabungan tersebut untuk mengimbangi komposisi penduduk antara kaum (T5 Bab 5)." },
-      { q: "Apakah peranan utama Jawatankuasa Setia Kawan Malaysia (JSKM)?", options: ["Mengukuhkan perpaduan pelbagai kaum", "Merangka perlembagaan baharu", "Mengutip cukai di Sabah dan Sarawak", "Mengawal sempadan maritim negara"], ans: 0, exp: "JSKM mengadakan rundingan dan penerangan bagi mengukuhkan perpaduan pelbagai kaum di wilayah terlibat (T5 Bab 5)." },
-      { q: "Rusuhan kaum di Singapura pada 21 Julai 1964 tercetus akibat kempen yang...", options: ["menuntut hak sama rata", "menolak penggunaan bahasa Inggeris", "menuntut kemerdekaan daripada British", "membantah cukai pendapatan"], ans: 0, exp: "Kempen Malaysian Malaysia yang menuntut hak sama rata mencetuskan ketegangan dan rusuhan kaum pada 1964 (T5 Bab 6)." },
-      { q: "Mengapakah Bong Kee Chok mengutus surat kepada Ketua Menteri Sarawak pada Oktober 1973?", options: ["Menyatakan hasrat untuk berunding", "Mengisytiharkan perang gerila baharu", "Menuntut jawatan dalam kabinet", "Meminta bantuan kewangan kerajaan"], ans: 0, exp: "Surat Bong Kee Chok menandakan hasrat untuk berunding ke arah damai dan menamatkan insurgensi komunis (T5 Bab 6)." },
-      { q: "Bagaimanakah Dasar Kebudayaan Kebangsaan dijelmakan dalam masyarakat Malaysia?", options: ["Penganjuran program Citrawarna", "Mewajibkan satu pakaian seragam", "Mengharamkan tarian tradisional", "Mengutamakan budaya asing"], ans: 0, exp: "Dasar Kebudayaan Kebangsaan dijelmakan melalui program Citrawarna dan pengiktirafan tokoh seni dan budaya (T5 Bab 7)." },
-      { q: "Prinsip kelima Rukun Negara (Kesopanan dan Kesusilaan) diamalkan melalui...", options: ["menghayati nilai murni", "penguasaan teknologi maklumat", "penyertaan dalam sektor korporat", "penubuhan kesatuan sekerja"], ans: 0, exp: "Kesopanan dan Kesusilaan disemai dengan menghayati nilai murni, budi bahasa, dan adab tertib (T5 Bab 7)." },
-      { q: "Penyusunan semula modal saham bumiputera di bawah DPN bertujuan...", options: ["meningkatkan pengurusan sektor moden", "menumpukan pertanian sara diri", "mengurangkan pelaburan asing", "menutup syarikat berkaitan kerajaan"], ans: 0, exp: "DPN bertujuan meningkatkan keupayaan dan pengurusan sektor moden bumiputera (T5 Bab 8)." },
-      { q: "Apakah fungsi utama Taman Teknologi Perindustrian di Malaysia?", options: ["Menjalankan penyelidikan (R&D)", "Menjadi pusat pelancongan agro", "Menguruskan eksport kayu balak", "Melatih atlet sukan negara"], ans: 0, exp: "Taman Teknologi Perindustrian berfungsi sebagai hab menjalankan penyelidikan (R&D) dan inovasi teknologi (T5 Bab 8)." },
-      { q: "Perubahan dasar luar Malaysia ke arah berkecuali pada tahun 1970-an didorong oleh...", options: ["kepentingan nasional", "tekanan kuasa besar Barat", "kejatuhan harga komoditi", "perubahan sistem beraja"], ans: 0, exp: "Perubahan dasar luar era Tun Abdul Razak didorong oleh kepentingan nasional seperti keselamatan dan ekonomi (T5 Bab 9)." },
-      { q: "Perisytiharan Lusaka (1970) selari dengan prinsip NAM yang tegas...", options: ["menghalang campur tangan kuasa asing", "membentuk pakatan ketenteraan serantau", "menyeragamkan mata wang dunia", "menggalakkan penjajahan baharu"], ans: 0, exp: "Perisytiharan Lusaka menolak campur tangan serta dominasi kuasa besar asing dalam hal ehwal negara berdaulat (T5 Bab 9)." },
-      { q: "Apakah punca utama Krisis Kewangan Asia yang melanda Malaysia pada 1997–1998?", options: ["Serangan spekulasi mata wang", "Kemarau panjang di Asia Tenggara", "Penurunan pengeluaran petroleum", "Sekatan perdagangan oleh PBB"], ans: 0, exp: "Krisis kewangan 1997–1998 berpunca daripada serangan spekulasi mata wang yang menjatuhkan nilai ringgit (T5 Bab 10)." },
-      { q: "Apakah fokus utama pelan tindakan Agenda 21 (Sidang Kemuncak Bumi Rio 1992)?", options: ["Memulihkan kemerosotan ekosistem", "Memperluas industri berat global", "Membina pangkalan angkasa lepas", "Menyeragamkan sistem cukai dunia"], ans: 0, exp: "Agenda 21 menumpukan pemulihan kemerosotan ekosistem/alam sekitar serta isu kemiskinan dan penduduk (T5 Bab 10)." }
+    // Bank Soalan Objektif Kertas 1
+    const bankK1 = [
+      { soalan: "Kesultanan Melayu Melaka meluaskan wilayah taklukan melalui...", pilihan: ["peperangan dan naungan", "pilihan raya negeri", "sistem residen", "perjanjian bebas cukai"], jawapan: 0, ulasan: "Melaka meluaskan kuasa melalui peperangan, penaklukan, dan naungan/persahabatan." },
+      { soalan: "Fasal 30 Hukum Kanun Melaka menekankan peraturan perdagangan termasuk...", pilihan: ["pengharaman amalan riba", "pelantikan pembesar daerah", "pembahagian harta pusaka", "hukuman jenayah berat"], jawapan: 0, ulasan: "Fasal 30 Hukum Kanun Melaka mengatur urus niaga termasuk pengharaman amalan riba." },
+      { soalan: "Akhbar Al-Urwah al-Wuthqa dalam gerakan Pan-Islamisme menyeru...", pilihan: ["penyatuan persaudaraan umat Islam", "penyerahan takhta kepada penjajah", "penghapusan bahasa tempatan", "pembukaan pelabuhan bebas"], jawapan: 0, ulasan: "Pan-Islamisme menyeru penyatuan persaudaraan umat Islam menentang penjajahan Barat." },
+      { soalan: "Orang Melayu menentang Malayan Union kerana syarat kewarganegaraan...", pilihan: ["dilonggarkan melalui jus soli", "dihapuskan sepenuhnya", "dikhaskan kepada bangsawan", "dikawal oleh PBB"], jawapan: 0, ulasan: "Kewarganegaraan jus soli yang dilonggarkan mengancam kedudukan orang Melayu." },
+      { soalan: "Apakah sumbangan utama MCKK dan SITC terhadap nasionalisme?", pilihan: ["Melahirkan golongan pemimpin", "Menghapuskan cukai tanah", "Mengawal harga komoditi", "Membina kubu pertahanan"], jawapan: 0, ulasan: "MCKK dan SITC melahirkan golongan pemimpin serta intelektual tempatan." },
+      { soalan: "Deklarasi 14 Perkara Woodrow Wilson menekankan pembentukan...", pilihan: ["sempadan negara berasaskan bangsa", "pakatan ketenteraan blok", "zon perdagangan tertutup", "pemerintahan tentera mutlak"], jawapan: 0, ulasan: "Deklarasi Woodrow Wilson menekankan sempadan negara berasaskan bangsa." },
+      { soalan: "Charles Vyner Brooke menyerahkan Sarawak kepada British akibat...", pilihan: ["masalah pewarisan takhta dan kewangan", "ancaman tentera laut Siam", "permintaan pedagang asing", "perjanjian pembahagian cukai"], jawapan: 0, ulasan: "Penyerahan Sarawak disebabkan masalah pewarisan takhta dan masalah kewangan." },
+      { soalan: "British menyokong Persekutuan Tanah Melayu 1948 untuk...", pilihan: ["mewujudkan kestabilan politik", "memberi kemerdekaan segera", "menghapuskan kerajaan negeri", "membubarkan majlis mesyuarat"], jawapan: 0, ulasan: "British menyokong PTM 1948 bagi mewujudkan kestabilan politik dan keamanan." },
+      { soalan: "Kerjasama Force 136 dan gerila Melayu menentang Jepun melibatkan...", pilihan: ["aktiviti sabotaj dan propaganda", "pembinaan landasan baharu", "pengutipan cukai pintu", "penubuhan mahkamah awam"], jawapan: 0, ulasan: "Force 136 dan gerila Melayu menjalankan aktiviti sabotaj dan penyebaran propaganda." },
+      { soalan: "Di bawah Perjanjian PTM 1948, Sultan mempunyai kuasa...", pilihan: ["memperkenankan rang undang-undang", "melantik Gabenor British", "mengawal perjanjian luar", "mengetuai tentera asing"], jawapan: 0, ulasan: "Sultan memperkenankan rang undang-undang yang diluluskan oleh Dewan Negeri." }
     ];
 
-    // =========================================================================
-    // STATE MANAGEMENT & LOCAL STORAGE
-    // =========================================================================
-    let state = {
-      currentMode: 'notes',
-      selectedForm: 'ALL',
-      searchQuery: '',
-      onlyBookmarks: false,
-      bookmarks: JSON.parse(localStorage.getItem('sj26_bookmarks') || '[]'),
-      completed: JSON.parse(localStorage.getItem('sj26_completed') || '[]'),
-      fcList: [],
-      fcIndex: 0,
-      fcFlipped: false,
-      quizQuestions: [],
-      quizAnswers: {}
+    // Keadaan Aplikasi
+    let keadaan = {
+      tabAktif: 'bukuteks',
+      tingkatan: 'SEMUA',
+      carian: '',
+      hanyaPenanda: false,
+      penanda: JSON.parse(localStorage.getItem('bt_sj26_penanda') || '[]'),
+      selesai: JSON.parse(localStorage.getItem('bt_sj26_selesai') || '[]'),
+      soalanK1: [],
+      jawapanK1: {}
     };
 
-    // Bina senarai 40 kad imbas daripada data bab
-    const allFlashcards = [];
-    sejarahData.forEach(chap => {
-      chap.subtopics.forEach(sub => {
-        allFlashcards.push({
-          form: chap.form,
-          badge: `${chap.form === 'T4' ? 'Tingkatan 4' : 'Tingkatan 5'} • ${chap.bab}`,
-          question: sub.heading.replace(/^\d+\.\d+\s*/, ''),
-          answer: sub.keyword,
-          elaboration: sub.fhc
-        });
-      });
-    });
-
-    // =========================================================================
-    // UTILITY FUNCTIONS
-    // =========================================================================
-    function showToast(msg, iconClass = "fa-circle-check text-amber-500") {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').className = `fa-solid ${iconClass}`;
-      toast.classList.remove('translate-y-24', 'opacity-0');
-      setTimeout(() => {
-        toast.classList.add('translate-y-24', 'opacity-0');
-      }, 2500);
+    function paparNotifikasi(teks, ikon = 'fa-circle-check text-amber-400') {
+      const box = document.getElementById('notifikasi');
+      document.getElementById('notifikasi-teks').textContent = teks;
+      document.getElementById('notifikasi-ikon').className = `fa-solid ${ikon}`;
+      box.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 2400);
     }
 
-    function copyText(text) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      showToast("Kata kunci disalin ke papan keratan!");
+    function simpanStatus() {
+      localStorage.setItem('bt_sj26_penanda', JSON.stringify(keadaan.penanda));
+      localStorage.setItem('bt_sj26_selesai', JSON.stringify(keadaan.selesai));
+      kemasKiniKemajuan();
     }
 
-    function saveProgress() {
-      localStorage.setItem('sj26_bookmarks', JSON.stringify(state.bookmarks));
-      localStorage.setItem('sj26_completed', JSON.stringify(state.completed));
-      updateStatsUI();
-    }
+    function kemasKiniKemajuan() {
+      const jumlah = dataBukuTeks.length;
+      const siap = keadaan.selesai.length;
+      document.getElementById('teks-kemajuan').textContent = `${siap} / ${jumlah}`;
+      document.getElementById('bar-kemajuan').style.width = `${Math.round((siap / jumlah) * 100)}%`;
 
-    function updateStatsUI() {
-      // Progress Bar
-      const total = sejarahData.length;
-      const done = state.completed.length;
-      const pct = Math.round((done / total) * 100);
-      document.getElementById('progress-text').textContent = `${done} / ${total} Bab (${pct}%)`;
-      document.getElementById('progress-bar').style.width = `${pct}%`;
-
-      // Bookmark Badge
-      const bCount = document.getElementById('bookmark-count');
-      if (state.bookmarks.length > 0) {
-        bCount.textContent = state.bookmarks.length;
-        bCount.classList.remove('hidden');
+      const badge = document.getElementById('bilangan-penanda');
+      if (keadaan.penanda.length > 0) {
+        badge.textContent = keadaan.penanda.length;
+        badge.classList.remove('hidden');
       } else {
-        bCount.classList.add('hidden');
+        badge.classList.add('hidden');
       }
     }
 
-    // =========================================================================
-    // RENDER SIDEBAR & JOURNAL NOTES
-    // =========================================================================
-    function getFilteredChapters() {
-      return sejarahData.filter(chap => {
-        const matchForm = state.selectedForm === 'ALL' || chap.form === state.selectedForm;
-        const matchBookmark = !state.onlyBookmarks || state.bookmarks.includes(chap.id);
-        const q = state.searchQuery.toLowerCase().trim();
-        if (!q) return matchForm && matchBookmark;
+    function tapisBab() {
+      return dataBukuTeks.filter(b => {
+        const ikutTing = keadaan.tingkatan === 'SEMUA' || b.tingkatan === keadaan.tingkatan;
+        const ikutPenanda = !keadaan.hanyaPenanda || keadaan.penanda.includes(b.id);
+        const q = keadaan.carian.toLowerCase().trim();
+        if (!q) return ikutTing && ikutPenanda;
 
-        const inTitle = chap.title.toLowerCase().includes(q) || chap.bab.toLowerCase().includes(q);
-        const inSub = chap.subtopics.some(s =>
-          s.heading.toLowerCase().includes(q) ||
-          s.keyword.toLowerCase().includes(q) ||
-          s.fhc.toLowerCase().includes(q) ||
-          s.tip.toLowerCase().includes(q)
+        const dlmTajuk = b.tajuk.toLowerCase().includes(q) || b.bab.toLowerCase().includes(q) || b.sp.toLowerCase().includes(q);
+        const dlmIsi = b.perenggan.some(p =>
+          p.subtajuk.toLowerCase().includes(q) ||
+          p.teks.toLowerCase().includes(q) ||
+          p.caknaFakta.toLowerCase().includes(q)
         );
-        return matchForm && matchBookmark && (inTitle || inSub);
+        return ikutTing && ikutPenanda && (dlmTajuk || dlmIsi);
       });
     }
 
-    function renderSidebar() {
-      const nav = document.getElementById('chapter-nav');
-      const filtered = getFilteredChapters();
-
-      if (filtered.length === 0) {
-        nav.innerHTML = `<p class="text-xs text-stone-400 p-3 text-center">Tiada bab sepadan dengan carian.</p>`;
+    function paparSenaraiBab() {
+      const nav = document.getElementById('senarai-bab');
+      const senarai = tapisBab();
+      if (senarai.length === 0) {
+        nav.innerHTML = `<p class="text-xs text-stone-400 p-3 text-center">Tiada bab ditemui.</p>`;
         return;
       }
-
-      nav.innerHTML = filtered.map(chap => {
-        const isDone = state.completed.includes(chap.id);
-        const isBookmarked = state.bookmarks.includes(chap.id);
-        const badgeColor = chap.form === 'T4'
-          ? 'bg-crimson/10 text-crimson dark:bg-crimson/25 dark:text-red-300'
-          : 'bg-amber-500/15 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300';
-
+      nav.innerHTML = senarai.map(b => {
+        const siap = keadaan.selesai.includes(b.id);
+        const ditanda = keadaan.penanda.includes(b.id);
         return `
-          <a href="#${chap.id}" onclick="closeMobileSidebar()" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-paper-card dark:hover:bg-paper-darkCard transition group text-left">
+          <a href="#${b.id}" onclick="tutupMenuMudahAlih()" class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-teks-bg dark:hover:bg-teks-darkBg transition text-left group">
             <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5 mb-0.5">
-                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${badgeColor}">${chap.form} • ${chap.bab}</span>
-                ${isBookmarked ? '<i class="fa-solid fa-bookmark text-[10px] text-amber-500"></i>' : ''}
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-extrabold text-kssm-maroon dark:text-amber-400">${b.tingkatan} • ${b.bab}</span>
+                ${ditanda ? '<i class="fa-solid fa-bookmark text-[10px] text-amber-500"></i>' : ''}
               </div>
-              <p class="text-xs font-semibold truncate text-stone-800 dark:text-stone-200 group-hover:text-crimson dark:group-hover:text-amber-400">${chap.title}</p>
+              <p class="text-xs font-semibold truncate group-hover:text-kssm-maroon dark:group-hover:text-amber-400">${b.tajuk}</p>
             </div>
-            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${isDone ? 'bg-emerald-500 text-white' : 'border border-stone-300 dark:border-stone-700 text-transparent'}">
+            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] ${siap ? 'bg-emerald-600 text-white' : 'border border-stone-300 dark:border-stone-700 text-transparent'}">
               <i class="fa-solid fa-check"></i>
             </span>
           </a>
@@ -1031,474 +818,267 @@
       }).join('');
     }
 
-    function renderNotes() {
-      const container = document.getElementById('notes-container');
-      const filtered = getFilteredChapters();
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder rounded-3xl p-12 text-center">
-            <i class="fa-solid fa-folder-open text-4xl text-stone-400 mb-3"></i>
-            <h3 class="font-serif text-xl font-bold mb-1">Tiada Nota Ditemui</h3>
-            <p class="text-sm text-stone-500 dark:text-stone-400 mb-4">Cuba tukar kata kunci carian atau matikan penapis tanda buku.</p>
-            <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-crimson text-white text-xs font-bold">Reset Penapis</button>
+    function paparBukuTeks() {
+      const bekas = document.getElementById('bekas-bab');
+      const senarai = tapisBab();
+      if (senarai.length === 0) {
+        bekas.innerHTML = `
+          <div class="rounded-2xl bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder p-10 text-center">
+            <p class="font-serif font-bold text-lg mb-2">Tiada Halaman Buku Teks Sepadan</p>
+            <button onclick="resetTapisan()" class="px-4 py-2 rounded-xl bg-kssm-maroon text-white text-xs font-bold">Papar Semua Bab</button>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = filtered.map(chap => {
-        const isBookmarked = state.bookmarks.includes(chap.id);
-        const isCompleted = state.completed.includes(chap.id);
-        const accentBorder = chap.form === 'T4' ? 'border-l-crimson' : 'border-l-amber-500';
-        const pillStyle = chap.form === 'T4'
-          ? 'bg-crimson text-white'
-          : 'bg-amber-500 text-stone-950';
+      bekas.innerHTML = senarai.map(b => {
+        const ditanda = keadaan.penanda.includes(b.id);
+        const siap = keadaan.selesai.includes(b.id);
+        const warnaHeader = b.tingkatan === 'T4' ? 'bg-kssm-maroon' : 'bg-kssm-navy';
 
-        const subtopicsHTML = chap.subtopics.map(sub => {
-          const steps = sub.chain.split('➔').map(s => s.trim());
-          const chainHTML = steps.map((step, idx) => `
-            <span class="px-2.5 py-1 rounded-lg bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder text-xs font-semibold text-stone-800 dark:text-stone-200">
-              ${step}
-            </span>
-            ${idx < steps.length - 1 ? '<i class="fa-solid fa-arrow-right text-amber-500 text-xs mx-1"></i>' : ''}
-          `).join('');
+        const perengganHTML = b.perenggan.map(p => `
+          <div class="space-y-3 pt-2">
+            <h4 class="font-serif font-bold text-base sm:text-lg text-kssm-navy dark:text-amber-300">${p.subtajuk}</h4>
+            <p class="font-serif text-sm sm:text-[15px] leading-[1.85] text-teks-ink dark:text-stone-200">${p.teks}</p>
 
-          return `
-            <div class="bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder rounded-2xl p-5 sm:p-6 space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h4 class="font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-100">${sub.heading}</h4>
-                <button onclick="copyText('${sub.keyword.replace(/'/g, "\\'")}')" class="self-start sm:self-auto px-2.5 py-1 rounded-lg bg-paper-card dark:bg-paper-darkCard hover:bg-amber-100 dark:hover:bg-stone-800 text-[11px] font-bold text-stone-600 dark:text-stone-300 border border-paper-border dark:border-paper-darkBorder transition" title="Salin Kata Kunci">
-                  <i class="fa-regular fa-copy mr-1"></i>Salin Kata Kunci
-                </button>
-              </div>
-
-              <!-- Kata Kunci Wajib Box -->
-              <div class="p-3.5 rounded-xl bg-crimson/5 dark:bg-amber-500/10 border border-crimson/20 dark:border-amber-500/25 flex items-start gap-3">
-                <i class="fa-solid fa-key text-crimson dark:text-amber-400 mt-0.5"></i>
-                <div>
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-crimson dark:text-amber-400 block">Kata Kunci Wajib Pemeriksa (K1)</span>
-                  <p class="font-bold text-sm sm:text-base text-stone-900 dark:text-stone-100">${sub.keyword}</p>
-                </div>
-              </div>
-
-              <!-- Kupasan Terperinci -->
-              <div class="space-y-1.5">
-                <span class="text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
-                  <i class="fa-solid fa-pen-nib text-amber-600"></i> Kupasan Pelajar Cemerlang (Fakta + Huraian + Contoh)
-                </span>
-                <p class="text-sm sm:text-[15px] leading-relaxed text-stone-700 dark:text-stone-300">
-                  ${sub.fhc}
-                </p>
-              </div>
-
-              <!-- Rantaian Aliran Sejarah -->
-              <div class="pt-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block mb-2">
-                  <i class="fa-solid fa-diagram-project mr-1"></i> Rantaian Aliran Sejarah (Sebab ➔ Peristiwa ➔ Kesan)
-                </span>
-                <div class="flex flex-wrap items-center gap-y-2">
-                  ${chainHTML}
-                </div>
-              </div>
-
-              <!-- Sudut Bijak Pemeriksa -->
-              <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-800/40 flex items-start gap-3">
-                <i class="fa-solid fa-lightbulb text-indigo-600 dark:text-indigo-400 mt-0.5"></i>
-                <p class="text-xs sm:text-sm text-indigo-950 dark:text-indigo-200 leading-relaxed">
-                  <strong>Sudut Bijak Pemeriksa:</strong> ${sub.tip}
-                </p>
-              </div>
+            <!-- Kotak Cakna Fakta (Gaya Buku Teks) -->
+            <div class="p-4 rounded-xl bg-amber-50/90 dark:bg-amber-950/25 border-l-4 border-amber-600">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 block mb-1">
+                <i class="fa-solid fa-bookmark mr-1"></i>Cakna Fakta &amp; Kata Kunci Peperiksaan
+              </span>
+              <p class="text-xs sm:text-sm font-bold text-stone-900 dark:text-stone-100">${p.caknaFakta}</p>
             </div>
-          `;
-        }).join('');
+
+            <!-- Kotak KBAT Buku Teks -->
+            <div class="p-3.5 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-kssm-sage dark:text-emerald-400 block mb-1">
+                <i class="fa-solid fa-compass mr-1"></i>Cabar Minda (KBAT)
+              </span>
+              <p class="text-xs sm:text-sm text-teks-muted dark:text-stone-300">${p.kbat}</p>
+            </div>
+          </div>
+        `).join('');
 
         return `
-          <article id="${chap.id}" class="scroll-mt-24 bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder border-l-4 ${accentBorder} rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
-            <!-- Chapter Header -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-paper-border dark:border-paper-darkBorder">
+          <article id="${b.id}" class="scroll-mt-24 rounded-2xl bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder overflow-hidden shadow-sm">
+            <!-- Jalur Bab Gaya Buku Teks -->
+            <div class="${warnaHeader} text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <div class="flex items-center gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider ${pillStyle}">
-                    ${chap.form === 'T4' ? 'Tingkatan 4' : 'Tingkatan 5'} • ${chap.bab}
-                  </span>
-                  <span class="text-xs font-medium text-stone-500 dark:text-stone-400">${chap.theme}</span>
-                </div>
-                <h3 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-100">
-                  ${chap.title}
-                </h3>
+                <span class="text-[11px] font-extrabold uppercase tracking-widest opacity-90 block">${b.tingkatan === 'T4' ? 'Tingkatan 4' : 'Tingkatan 5'} • ${b.bab}</span>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold">${b.tajuk}</h3>
               </div>
-
-              <!-- Chapter Controls -->
               <div class="flex items-center gap-2 shrink-0">
-                <button onclick="toggleBookmark('${chap.id}')" class="px-3 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${isBookmarked ? 'bg-amber-500/15 border-amber-500 text-amber-700 dark:text-amber-300' : 'bg-paper-light dark:bg-paper-dark border-paper-border dark:border-paper-darkBorder text-stone-600 dark:text-stone-300 hover:border-amber-500'}">
-                  <i class="${isBookmarked ? 'fa-solid' : 'fa-regular'} fa-bookmark"></i>
-                  <span>${isBookmarked ? 'Ditanda' : 'Tanda'}</span>
+                <button onclick="togolPenandaBab('${b.id}')" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-bold transition">
+                  <i class="${ditanda ? 'fa-solid' : 'fa-regular'} fa-bookmark mr-1"></i>${ditanda ? 'Ditanda' : 'Tanda'}
                 </button>
-
-                <button onclick="toggleComplete('${chap.id}')" class="px-3 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 ${isCompleted ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-paper-light dark:bg-paper-dark border-paper-border dark:border-paper-darkBorder text-stone-600 dark:text-stone-300 hover:border-emerald-500'}">
-                  <i class="fa-solid ${isCompleted ? 'fa-circle-check' : 'fa-circle'}"></i>
-                  <span>${isCompleted ? 'Selesai' : 'Tanda Selesai'}</span>
+                <button onclick="togolSelesaiBab('${b.id}')" class="px-3 py-1.5 rounded-lg ${siap ? 'bg-emerald-500 text-white' : 'bg-white/15 hover:bg-white/25'} text-xs font-bold transition">
+                  <i class="fa-solid fa-check mr-1"></i>${siap ? 'Selesai' : 'Selesai?'}
                 </button>
               </div>
             </div>
 
-            <!-- Subtopics -->
-            <div class="space-y-5">
-              ${subtopicsHTML}
+            <!-- Standard Pembelajaran -->
+            <div class="px-6 py-2.5 bg-teks-bg/80 dark:bg-teks-darkBg/60 border-b border-teks-border dark:border-teks-darkBorder text-xs font-semibold text-teks-muted dark:text-stone-400">
+              <i class="fa-solid fa-list-check mr-1.5 text-kssm-maroon dark:text-amber-400"></i><strong>Standard Pembelajaran:</strong> ${b.sp}
+            </div>
+
+            <!-- Isi Halaman Buku Teks -->
+            <div class="p-6 sm:p-8 space-y-6">
+              ${perengganHTML}
             </div>
           </article>
         `;
       }).join('');
     }
 
-    // =========================================================================
-    // INTERACTIVE CONTROLS (FILTER, SEARCH, BOOKMARK, MODE SWITCH)
-    // =========================================================================
-    function filterForm(form) {
-      state.selectedForm = form;
-      ['ALL', 'T4', 'T5'].forEach(f => {
-        const btn = document.getElementById(`tab-form-${f}`);
-        if (f === form) {
-          btn.className = "py-1.5 rounded-lg text-xs font-bold bg-crimson text-white transition";
-        } else {
-          btn.className = "py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition";
-        }
+    function paparGlosari() {
+      const bekas = document.getElementById('bekas-glosari');
+      const semuaIstilah = [];
+      dataBukuTeks.forEach(b => {
+        b.glosari.forEach(g => {
+          semuaIstilah.push({ ...g, bab: `${b.tingkatan} • ${b.bab}` });
+        });
       });
-      renderSidebar();
-      renderNotes();
+      bekas.innerHTML = semuaIstilah.map(item => `
+        <div class="p-4 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h3 class="font-serif font-bold text-sm sm:text-base text-kssm-maroon dark:text-amber-400">${item.istilah}</h3>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder">${item.bab}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-teks-muted dark:text-stone-300 leading-relaxed">${item.maksud}</p>
+        </div>
+      `).join('');
     }
 
-    function toggleBookmark(id) {
-      const idx = state.bookmarks.indexOf(id);
-      if (idx > -1) {
-        state.bookmarks.splice(idx, 1);
-        showToast("Tanda buku dialih keluar.", "fa-bookmark text-stone-400");
-      } else {
-        state.bookmarks.push(id);
-        showToast("Bab disimpan ke senarai tanda buku!", "fa-bookmark text-amber-500");
-      }
-      saveProgress();
-      renderSidebar();
-      renderNotes();
+    function janaSoalanK1() {
+      keadaan.soalanK1 = [...bankK1].sort(() => 0.5 - Math.random());
+      keadaan.jawapanK1 = {};
+      document.getElementById('markah-k1').textContent = '0';
+      document.getElementById('jumlah-k1').textContent = keadaan.soalanK1.length;
+      paparK1();
     }
 
-    function toggleComplete(id) {
-      const idx = state.completed.indexOf(id);
-      if (idx > -1) {
-        state.completed.splice(idx, 1);
-        showToast("Status ulang kaji dikemas kini.", "fa-rotate-left text-stone-400");
-      } else {
-        state.completed.push(id);
-        showToast("Tahniah! Satu lagi bab berjaya dikuasai.", "fa-circle-check text-emerald-500");
-      }
-      saveProgress();
-      renderSidebar();
-      renderNotes();
-    }
-
-    function toggleBookmarkFilter() {
-      state.onlyBookmarks = !state.onlyBookmarks;
-      const btn = document.getElementById('bookmark-filter-btn');
-      const icon = document.getElementById('bookmark-filter-icon');
-      if (state.onlyBookmarks) {
-        btn.classList.add('border-amber-500', 'bg-amber-500/10');
-        icon.className = 'fa-solid fa-bookmark text-amber-500';
-        showToast("Memaparkan bab yang ditanda sahaja.");
-      } else {
-        btn.classList.remove('border-amber-500', 'bg-amber-500/10');
-        icon.className = 'fa-regular fa-bookmark';
-      }
-      renderSidebar();
-      renderNotes();
-    }
-
-    function resetFilters() {
-      state.selectedForm = 'ALL';
-      state.searchQuery = '';
-      state.onlyBookmarks = false;
-      document.getElementById('search-input').value = '';
-      document.getElementById('mobile-search-input').value = '';
-      filterForm('ALL');
-    }
-
-    function switchMode(mode) {
-      state.currentMode = mode;
-      ['notes', 'flashcards', 'quiz', 'kertas2'].forEach(m => {
-        document.getElementById(`view-${m}`).classList.toggle('hidden', m !== mode);
-        const dBtn = document.getElementById(`btn-mode-${m}`);
-        const mBtn = document.getElementById(`m-btn-mode-${m}`);
-        if (dBtn) {
-          if (m === mode) {
-            dBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950 transition";
-          } else {
-            dBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition";
-          }
-        }
-        if (mBtn) {
-          if (m === mode) {
-            mBtn.className = m === 'kertas2'
-              ? "w-full py-1.5 rounded-xl bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950 text-xs font-bold transition"
-              : "py-1.5 rounded-lg text-xs font-bold bg-stone-900 text-white dark:bg-amber-500 dark:text-stone-950";
-          } else {
-            mBtn.className = m === 'kertas2'
-              ? "w-full py-1.5 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-xs font-bold text-stone-700 dark:text-stone-200 transition"
-              : "py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300";
-          }
-        }
+    function jawabK1(idxSoalan, idxPilihan) {
+      if (keadaan.jawapanK1[idxSoalan] !== undefined) return;
+      keadaan.jawapanK1[idxSoalan] = idxPilihan;
+      let markah = 0;
+      keadaan.soalanK1.forEach((s, i) => {
+        if (keadaan.jawapanK1[i] === s.jawapan) markah++;
       });
-
-      if (mode === 'flashcards' && state.fcList.length === 0) resetFlashcards();
-      if (mode === 'quiz' && state.quizQuestions.length === 0) startNewQuiz();
-      if (mode === 'kertas2') renderKertas2();
+      document.getElementById('markah-k1').textContent = markah;
+      paparK1();
     }
 
-    // =========================================================================
-    // FLASHCARDS ENGINE
-    // =========================================================================
-    function resetFlashcards() {
-      const filterVal = document.getElementById('flashcard-filter').value;
-      state.fcList = allFlashcards.filter(c => filterVal === 'ALL' || c.form === filterVal);
-      state.fcIndex = 0;
-      state.fcFlipped = false;
-      renderFlashcard();
+    function paparK1() {
+      const bekas = document.getElementById('bekas-k1');
+      bekas.innerHTML = keadaan.soalanK1.map((s, idx) => {
+        const jawapanPengguna = keadaan.jawapanK1[idx];
+        const sudahJawab = jawapanPengguna !== undefined;
+        return `
+          <div class="p-4 sm:p-5 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder space-y-3">
+            <p class="font-bold text-sm sm:text-base"><span class="text-kssm-maroon dark:text-amber-400 mr-1.5">${idx + 1}.</span>${s.soalan}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${s.pilihan.map((p, pIdx) => {
+                let gaya = "bg-teks-page dark:bg-teks-darkPage border-teks-border dark:border-teks-darkBorder hover:border-kssm-maroon";
+                if (sudahJawab) {
+                  if (pIdx === s.jawapan) gaya = "bg-emerald-500/15 border-emerald-600 text-emerald-900 dark:text-emerald-200 font-bold";
+                  else if (pIdx === jawapanPengguna) gaya = "bg-red-500/15 border-red-600 text-red-900 dark:text-red-200";
+                }
+                return `<button onclick="jawabK1(${idx}, ${pIdx})" ${sudahJawab ? 'disabled' : ''} class="text-left p-3 rounded-xl border text-xs sm:text-sm transition ${gaya}"><strong>${String.fromCharCode(65 + pIdx)}.</strong> ${p}</button>`;
+              }).join('')}
+            </div>
+            ${sudahJawab ? `<p class="text-xs text-teks-muted dark:text-stone-300 pt-1"><strong>Ulasan:</strong> ${s.ulasan}</p>` : ''}
+          </div>
+        `;
+      }).join('');
     }
 
-    function shuffleFlashcards() {
-      for (let i = state.fcList.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [state.fcList[i], state.fcList[j]] = [state.fcList[j], state.fcList[i]];
-      }
-      state.fcIndex = 0;
-      state.fcFlipped = false;
-      renderFlashcard();
-      showToast("Susunan kad imbas telah dirawakkan!");
+    function togolSkemaK2(id) {
+      document.getElementById(`skema-k2-${id}`).classList.toggle('hidden');
     }
 
-    function renderFlashcard() {
-      const card = state.fcList[state.fcIndex];
-      if (!card) return;
-      document.getElementById('fc-counter').textContent = `Kad ${state.fcIndex + 1} daripada ${state.fcList.length}`;
-      document.getElementById('fc-badge').textContent = card.badge;
-      document.getElementById('fc-question').textContent = card.question;
-      document.getElementById('fc-answer').textContent = card.answer;
-      document.getElementById('fc-elaboration').textContent = card.elaboration;
-
-      document.getElementById('fc-front').classList.toggle('hidden', state.fcFlipped);
-      document.getElementById('fc-back').classList.toggle('hidden', !state.fcFlipped);
-    }
-
-    function flipFlashcard() {
-      state.fcFlipped = !state.fcFlipped;
-      renderFlashcard();
-    }
-
-    function nextFlashcard() {
-      state.fcIndex = (state.fcIndex + 1) % state.fcList.length;
-      state.fcFlipped = false;
-      renderFlashcard();
-    }
-
-    function prevFlashcard() {
-      state.fcIndex = (state.fcIndex - 1 + state.fcList.length) % state.fcList.length;
-      state.fcFlipped = false;
-      renderFlashcard();
-    }
-
-    // =========================================================================
-    // QUIZ KERTAS 1 ENGINE
-    // =========================================================================
-    function startNewQuiz() {
-      const shuffled = [...quizBank].sort(() => 0.5 - Math.random());
-      state.quizQuestions = shuffled.slice(0, 10);
-      state.quizAnswers = {};
-      document.getElementById('quiz-score').textContent = '0';
-      document.getElementById('quiz-total').textContent = state.quizQuestions.length;
-      renderQuiz();
-    }
-
-    function selectQuizOption(qIdx, optIdx) {
-      if (state.quizAnswers[qIdx] !== undefined) return; // Sudah dijawab
-      state.quizAnswers[qIdx] = optIdx;
-
-      let score = 0;
-      state.quizQuestions.forEach((q, idx) => {
-        if (state.quizAnswers[idx] === q.ans) score++;
-      });
-      document.getElementById('quiz-score').textContent = score;
-      renderQuiz();
-    }
-
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      container.innerHTML = state.quizQuestions.map((item, qIdx) => {
-        const userAns = state.quizAnswers[qIdx];
-        const isAnswered = userAns !== undefined;
-
-        const optionsHTML = item.options.map((opt, optIdx) => {
-          let btnClass = "bg-paper-light dark:bg-paper-dark border-paper-border dark:border-paper-darkBorder hover:border-crimson dark:hover:border-amber-500";
-          let iconHTML = `<span class="w-6 h-6 rounded-full border border-stone-400 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + optIdx)}</span>`;
-
-          if (isAnswered) {
-            if (optIdx === item.ans) {
-              btnClass = "bg-emerald-500/15 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold";
-              iconHTML = `<span class="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-check"></i></span>`;
-            } else if (optIdx === userAns) {
-              btnClass = "bg-red-500/15 border-red-500 text-red-900 dark:text-red-200";
-              iconHTML = `<span class="w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></span>`;
-            } else {
-              btnClass = "opacity-60 bg-paper-light dark:bg-paper-dark border-paper-border dark:border-paper-darkBorder";
-            }
-          }
-
-          return `
-            <button onclick="selectQuizOption(${qIdx}, ${optIdx})" ${isAnswered ? 'disabled' : ''} class="w-full text-left p-3.5 rounded-xl border transition flex items-center gap-3 text-sm ${btnClass}">
-              ${iconHTML}
-              <span>${opt}</span>
+    function paparK2() {
+      const bekas = document.getElementById('bekas-k2');
+      const penapis = document.getElementById('penapis-k2').value;
+      const senarai = dataBukuTeks.filter(b => penapis === 'SEMUA' || b.tingkatan === penapis);
+      bekas.innerHTML = senarai.map((b, i) => {
+        const utama = b.perenggan[0];
+        return `
+          <div class="p-4 sm:p-5 rounded-xl bg-teks-bg dark:bg-teks-darkBg border border-teks-border dark:border-teks-darkBorder space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-kssm-maroon dark:text-amber-400">
+              <span>${b.tingkatan} • ${b.bab} — ${b.tajuk}</span>
+              <span>Latihan K2 #${i + 1}</span>
+            </div>
+            <p class="font-serif font-bold text-sm sm:text-base">${utama.kbat}</p>
+            <textarea rows="3" placeholder="Tulis jawapan anda di sini (Fakta + Huraian + Contoh)..." class="w-full p-3 rounded-xl bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder text-xs sm:text-sm"></textarea>
+            <button onclick="togolSkemaK2('${b.id}')" class="px-3.5 py-2 rounded-xl bg-kssm-navy text-white text-xs font-bold">
+              Lihat Panduan Jawapan Buku Teks
             </button>
-          `;
-        }).join('');
-
-        return `
-          <div class="p-5 sm:p-6 rounded-2xl bg-paper-light/60 dark:bg-paper-dark/60 border border-paper-border dark:border-paper-darkBorder space-y-4">
-            <div class="flex items-start gap-3">
-              <span class="px-2.5 py-1 rounded-lg bg-stone-900 dark:bg-amber-500 text-white dark:text-stone-950 text-xs font-bold shrink-0">S${qIdx + 1}</span>
-              <h4 class="font-bold text-sm sm:text-base leading-snug">${item.q}</h4>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${optionsHTML}
-            </div>
-            ${isAnswered ? `
-              <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs sm:text-sm text-stone-800 dark:text-stone-200">
-                <strong class="text-crimson dark:text-amber-400">Penjelasan:</strong> ${item.exp}
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // KERTAS 2 WORKSHOP ENGINE (STRUKTUR & ESEI KBAT DARI DATA BAB)
-    // =========================================================================
-    function toggleK2Model(id) {
-      const el = document.getElementById(`k2-model-${id}`);
-      if (el) el.classList.toggle('hidden');
-    }
-
-    function renderKertas2() {
-      const container = document.getElementById('k2-container');
-      const formFilter = document.getElementById('k2-form-filter') ? document.getElementById('k2-form-filter').value : 'ALL';
-      const filtered = sejarahData.filter(chap => formFilter === 'ALL' || chap.form === formFilter);
-
-      container.innerHTML = filtered.map((chap, idx) => {
-        const primarySub = chap.subtopics[0];
-        const secondarySub = chap.subtopics[1] || chap.subtopics[0];
-        const draftKey = `sj26_k2_draft_${chap.id}`;
-        const savedDraft = localStorage.getItem(draftKey) || '';
-
-        return `
-          <div class="p-5 sm:p-6 rounded-2xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider ${chap.form === 'T4' ? 'bg-crimson text-white' : 'bg-amber-500 text-stone-950'}">
-                ${chap.form === 'T4' ? 'Tingkatan 4' : 'Tingkatan 5'} • ${chap.bab}
-              </span>
-              <span class="text-xs font-bold text-stone-500 dark:text-stone-400">Set Latihan K2 #${idx + 1} (6–8 Markah)</span>
-            </div>
-
-            <div class="space-y-2">
-              <h3 class="font-serif font-bold text-base sm:text-lg text-stone-900 dark:text-stone-100">
-                ${chap.title}: Jelaskan fokus utama berkaitan <em>${primarySub.heading.replace(/^\d+\.\d+\s*/, '')}</em> serta implikasinya terhadap kestabilan negara.
-              </h3>
-              <p class="text-xs text-stone-600 dark:text-stone-400">
-                <strong>Panduan Isi Rujukan:</strong> Kaitkan kata kunci <strong>${primarySub.keyword}</strong> dan <strong>${secondarySub.keyword}</strong> dengan huraian serta contoh yang tepat.
-              </p>
-            </div>
-
-            <textarea
-              id="k2-textarea-${chap.id}"
-              rows="4"
-              oninput="localStorage.setItem('${draftKey}', this.value)"
-              placeholder="Tulis draf jawapan anda di sini (Fakta + Huraian + Contoh)..."
-              class="w-full p-3.5 rounded-xl bg-paper-card/70 dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-crimson/40 dark:focus:ring-amber-500/40"
-            >${savedDraft}</textarea>
-
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <button onclick="copyText('${primarySub.keyword.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder text-xs font-bold hover:border-amber-500 transition">
-                <i class="fa-regular fa-copy mr-1"></i>Salin Kata Kunci Utama
-              </button>
-              <button onclick="toggleK2Model('${chap.id}')" class="px-4 py-2 rounded-xl bg-stone-900 dark:bg-amber-500 text-white dark:text-stone-950 text-xs font-bold hover:opacity-90 transition">
-                <i class="fa-solid fa-eye mr-1.5"></i>Lihat Nota Jawapan Lengkap &amp; Tip KBAT
-              </button>
-            </div>
-
-            <div id="k2-model-${chap.id}" class="hidden p-4 sm:p-5 rounded-2xl bg-paper-card dark:bg-paper-darkCard border border-amber-500/30 space-y-3">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-crimson dark:text-amber-400">
-                Skema &amp; Nota Jawapan Rujukan (Fakta + Huraian + Contoh)
-              </div>
-              <p class="text-sm leading-relaxed text-stone-800 dark:text-stone-200">${primarySub.fhc}</p>
-              <p class="text-sm leading-relaxed text-stone-800 dark:text-stone-200">${secondarySub.fhc}</p>
-              <div class="p-3 rounded-xl bg-paper-light dark:bg-paper-dark border border-paper-border dark:border-paper-darkBorder text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                Aliran: ${primarySub.chain}
-              </div>
-              <p class="text-xs sm:text-sm text-indigo-950 dark:text-indigo-200 leading-relaxed">
-                <strong>Tip Pemeriksa / KBAT:</strong> ${primarySub.tip}
-              </p>
+            <div id="skema-k2-${b.id}" class="hidden p-3.5 rounded-xl bg-teks-page dark:bg-teks-darkPage border border-teks-border dark:border-teks-darkBorder text-xs sm:text-sm space-y-1.5">
+              <p><strong>Kata Kunci Utama:</strong> ${utama.caknaFakta}</p>
+              <p class="leading-relaxed text-teks-muted dark:text-stone-300">${utama.teks}</p>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // =========================================================================
-    // EVENT LISTENERS & INITIALIZATION
-    // =========================================================================
-    function handleSearch(e) {
-      state.searchQuery = e.target.value;
-      document.getElementById('search-input').value = state.searchQuery;
-      document.getElementById('mobile-search-input').value = state.searchQuery;
-      if (state.currentMode !== 'notes') switchMode('notes');
-      renderSidebar();
-      renderNotes();
+    function tapisTingkatan(ting) {
+      keadaan.tingkatan = ting;
+      ['SEMUA', 'T4', 'T5'].forEach(t => {
+        document.getElementById(`btn-ting-${t}`).className = t === ting
+          ? "py-1.5 rounded-lg text-xs font-bold bg-kssm-navy text-white"
+          : "py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300";
+      });
+      paparSenaraiBab();
+      paparBukuTeks();
     }
 
-    document.getElementById('search-input').addEventListener('input', handleSearch);
-    document.getElementById('mobile-search-input').addEventListener('input', handleSearch);
+    function togolPenandaBab(id) {
+      const idx = keadaan.penanda.indexOf(id);
+      if (idx > -1) { keadaan.penanda.splice(idx, 1); paparNotifikasi("Penanda dibuang."); }
+      else { keadaan.penanda.push(id); paparNotifikasi("Bab ditanda untuk ulang kaji."); }
+      simpanStatus(); paparSenaraiBab(); paparBukuTeks();
+    }
 
-    // Dark Mode Toggle
-    document.getElementById('theme-toggle').addEventListener('click', () => {
+    function togolSelesaiBab(id) {
+      const idx = keadaan.selesai.indexOf(id);
+      if (idx > -1) keadaan.selesai.splice(idx, 1);
+      else { keadaan.selesai.push(id); paparNotifikasi("Bab ditandakan selesai dibaca!"); }
+      simpanStatus(); paparSenaraiBab(); paparBukuTeks();
+    }
+
+    function togolPenanda() {
+      keadaan.hanyaPenanda = !keadaan.hanyaPenanda;
+      const ikon = document.getElementById('ikon-tapis-penanda');
+      ikon.className = keadaan.hanyaPenanda ? 'fa-solid fa-bookmark text-sm text-kssm-maroon' : 'fa-regular fa-bookmark text-sm';
+      paparSenaraiBab(); paparBukuTeks();
+    }
+
+    function resetTapisan() {
+      keadaan.tingkatan = 'SEMUA';
+      keadaan.carian = '';
+      keadaan.hanyaPenanda = false;
+      document.getElementById('carian-utama').value = '';
+      document.getElementById('carian-mudah-alih').value = '';
+      tapisTingkatan('SEMUA');
+    }
+
+    function tukarTab(tab) {
+      keadaan.tabAktif = tab;
+      ['bukuteks', 'glosari', 'latihan'].forEach(t => {
+        document.getElementById(`halaman-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        const mBtn = document.getElementById(`m-tab-${t}`);
+        if (btn) btn.className = t === tab
+          ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-kssm-maroon text-white transition"
+          : "px-3 py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-stone-900 transition";
+        if (mBtn) mBtn.className = t === tab
+          ? "py-1.5 rounded-lg text-xs font-bold bg-kssm-maroon text-white"
+          : "py-1.5 rounded-lg text-xs font-bold text-stone-600 dark:text-stone-300";
+      });
+      if (tab === 'glosari') paparGlosari();
+      if (tab === 'latihan') { if (keadaan.soalanK1.length === 0) janaSoalanK1(); paparK2(); }
+    }
+
+    function kendaliCarian(e) {
+      keadaan.carian = e.target.value;
+      document.getElementById('carian-utama').value = keadaan.carian;
+      document.getElementById('carian-mudah-alih').value = keadaan.carian;
+      if (keadaan.tabAktif !== 'bukuteks') tukarTab('bukuteks');
+      paparSenaraiBab();
+      paparBukuTeks();
+    }
+
+    document.getElementById('carian-utama').addEventListener('input', kendaliCarian);
+    document.getElementById('carian-mudah-alih').addEventListener('input', kendaliCarian);
+
+    document.getElementById('btn-tema').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
-      const isDark = document.documentElement.classList.contains('dark');
-      localStorage.setItem('sj26_theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('bt_sj26_tema', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     });
+    if (localStorage.getItem('bt_sj26_tema') === 'dark') document.documentElement.classList.add('dark');
 
-    if (localStorage.getItem('sj26_theme') === 'dark') {
-      document.documentElement.classList.add('dark');
+    const panelBab = document.getElementById('panel-bab');
+    const latarMenu = document.getElementById('latar-menu');
+    function tutupMenuMudahAlih() {
+      panelBab.classList.add('-translate-x-full');
+      latarMenu.classList.add('hidden');
     }
+    document.getElementById('btn-menu-buka').addEventListener('click', () => {
+      panelBab.classList.remove('-translate-x-full');
+      latarMenu.classList.remove('hidden');
+    });
+    document.getElementById('btn-menu-tutup').addEventListener('click', tutupMenuMudahAlih);
+    latarMenu.addEventListener('click', tutupMenuMudahAlih);
 
-    // Mobile Sidebar Drawer
-    const sidebar = document.getElementById('sidebar');
-    const backdrop = document.getElementById('sidebar-backdrop');
-    function openMobileSidebar() {
-      sidebar.classList.remove('-translate-x-full');
-      backdrop.classList.remove('hidden');
-    }
-    function closeMobileSidebar() {
-      sidebar.classList.add('-translate-x-full');
-      backdrop.classList.add('hidden');
-    }
-    document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
-    document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
-    backdrop.addEventListener('click', closeMobileSidebar);
-
-    // Initialize App on Load
     window.addEventListener('DOMContentLoaded', () => {
-      updateStatsUI();
-      renderSidebar();
-      renderNotes();
-      resetFlashcards();
-      startNewQuiz();
-      renderKertas2();
+      kemasKiniKemajuan();
+      paparSenaraiBab();
+      paparBukuTeks();
+      paparGlosari();
+      janaSoalanK1();
+      paparK2();
     });
   </script>
 </body>
